@@ -52,9 +52,9 @@ Diante desse cenário, surge a questão norteadora da solução:
 
 ---
 
-## Frente 2 — Base Técnica e Organização dos Dados (Opção A)
+## Frente 02 — Base Técnica e Organização dos Dados (Opção A)
 
-### 1. O Problema Atual e a Proposta do CMA
+### Frente 02.1. O Problema Atual e a Proposta do CMA
 Atualmente, as informações dos equipamentos instalados nas rodovias da **Motiva** (câmeras CFTV, painéis PMV, sensores SAT, estações SCA e telefones Callbox) ficam dispersas em planilhas e sistemas isolados. Quando ocorre uma falha, a equipe operacional precisa cruzar dados manualmente para descobrir onde o ativo está instalado, qual é o seu histórico de falhas e qual o impacto na segurança viária.
 
 **Solução Proposta (Cadastro Único e Inteligente):**  
@@ -62,7 +62,7 @@ Cada equipamento passa a ter uma **ficha digital padronizada** dentro do **Centr
 
 ---
 
-### 2. Estruturação dos Dados do Ativo (Opção A)
+### Frente 02.2. Estruturação dos Dados do Ativo (Opção A)
 Para facilitar a leitura e a gestão pelas equipes de operação e manutenção, os atributos de cada ativo foram organizados em **quatro blocos lógicos**:
 
 | Bloco de Informação | Atributo (Campo) | Tipo de Dado | Exemplo Realista | Finalidade Operacional na Motiva |
@@ -83,7 +83,7 @@ Para facilitar a leitura e a gestão pelas equipes de operação e manutenção,
 
 ---
 
-### 3. Como os Dados São Organizados, Consultados e Atualizados
+### Frente 02.3. Como os Dados São Organizados, Consultados e Atualizados
 Para garantir rapidez na tomada de decisão mesmo com milhares de equipamentos monitorados simultaneamente, o fluxo de dados segue quatro princípios:
 
 * **Consulta Instantânea por Índice (`O(1)`):** Os registros são estruturados em dicionários/tabelas indexadas pelo `id_ativo`. Na prática, isso funciona como o índice de um livro, permitindo localizar a ficha completa de qualquer equipamento em frações de segundo.
@@ -95,7 +95,7 @@ Para garantir rapidez na tomada de decisão mesmo com milhares de equipamentos m
 
 ---
 
-### 4. Fluxograma de Processamento e Atualização dos Dados
+### Frente 02.4. Fluxograma de Processamento e Atualização dos Dados
 O diagrama abaixo ilustra o caminho completo da informação desde a leitura no equipamento em campo até a atualização da fila de atendimento no CCO:
 
 ![Fluxograma de Dados e Classificação — Frente 2](docs/fluxograma_frente2_cma.png)
@@ -104,7 +104,7 @@ O diagrama abaixo ilustra o caminho completo da informação desde a leitura no 
 
 ---
 
-### 5. Exemplos de Registros Simulados
+### Frente 02.5. Exemplos de Registros Simulados
 Para demonstrar na prática como o cadastro único orienta a equipe da Motiva, apresentamos três cenários simulados:
 
 #### Exemplo A — Equipamento Saudável (`NORMAL`)
@@ -166,9 +166,11 @@ Para demonstrar na prática como o cadastro único orienta a equipe da Motiva, a
 }
 ```
 * **Interpretação para a Motiva:** Estação meteorológica em ponto crítico de neblina com queda grave de bateria (`10,9 V`) e perda de dados. O ativo sobe automaticamente para o **topo da fila de emergência** para atendimento imediato.
-Responsável:** Aldo *(AQUI É SUA PARTE)*
+* 
+<img width="1979" height="2380" alt="fluxograma_frente2_cma" src="https://github.com/user-attachments/assets/02194826-38ea-4fbb-a5b8-c54edb3100d4" />
 
-*Espaço reservado para o desenvolvimento da Frente 02.*
+
+[REFERENCIAS.md](https://github.com/user-attachments/files/35548577/REFERENCIAS.md)
 
 ---
 
@@ -218,6 +220,38 @@ Responsável:** Aldo *(AQUI É SUA PARTE)*
 
 ## Referências
 
-- `[2]` *Inserir referência correspondente.*
+
 - `[3]` *Inserir referência correspondente.*
-- `[9]` *Inserir referência correspondente.*
+- `[9]# Referências Bibliográficas — Challenge 2026 (Motiva + FIAP)
+
+Este arquivo reúne as fontes técnicas, normativas e acadêmicas utilizadas na pesquisa e especificação do **Centro Inteligente de Monitoramento de Ativos Rodoviários (CMA)**.
+
+---
+
+## Frente 2 — Base Técnica, Estruturação de Dados e Algoritmos
+
+* **CORMEN, Thomas H. et al.** *Algoritmos: Teoria e Prática*. 3. ed. Rio de Janeiro: Elsevier, 2012.  
+  *Aplicação no projeto:* Fundamentação teórica sobre estruturas de dados, tabelas hash para busca em tempo constante $O(1)$ e análise de eficiência de algoritmos de ordenação $O(n \log n)$.
+
+* **DATE, C. J.** *Introdução a Sistemas de Bancos de Dados*. 8. ed. Rio de Janeiro: Elsevier, 2004.  
+  *Aplicação no projeto:* Conceitos de modelagem relacional, definição de chaves primárias (`id_ativo`), integridade referencial e normalização de registros históricos.
+
+* **DNIT — Departamento Nacional de Infraestrutura de Transportes.** *Manual de Sistemas Inteligentes de Transportes (ITS)*. Brasília: DNIT, 2021.  
+  *Aplicação no projeto:* Classificação oficial, requisitos operacionais e parâmetros técnicos de equipamentos de campo em rodovias (CFTV, PMV, SAT, SCA e Callbox).
+
+* **ELMASRI, Ramez; NAVATHE, Shamkant B.** *Sistemas de Banco de Dados*. 7. ed. São Paulo: Pearson, 2018.  
+  *Aplicação no projeto:* Estruturação de atributos de telemetria, indexação de dados e estratégias de consulta e atualização de registros operacionais.
+
+* **KARDEC, Alan; NASCIF, Júlio.** *Manutenção: Função Estratégica*. 4. ed. Rio de Janeiro: Qualitymark, 2013.  
+  *Aplicação no projeto:* Definição dos indicadores de condição de ativos, controle de histórico de intervenções e critérios técnicos para transição da manutenção corretiva para a preditiva.
+
+* **PRESSMAN, Roger S.; MAXIM, Bruce R.** *Engenharia de Software: Uma Abordagem Profissional*. 8. ed. Porto Alegre: AMGH, 2016.  
+  *Aplicação no projeto:* Boas práticas de documentação técnica, rastreabilidade de requisitos e modelagem de fluxos de dados para sistemas de apoio à decisão.
+
+---
+
+## Documentação Institucional do Desafio
+
+* **MOTIVA; FIAP.** *Documento Oficial Challenge 2026 — Centro Inteligente de Monitoramento de Ativos Rodoviários (CMA)*. São Paulo: FIAP, 2026.  
+  *Aplicação no projeto:* Escopo geral do desafio, descrição dos equipamentos rodoviários da Motiva e diretrizes das Frentes 1, 2 e 3 da Sprint 01.
+` *Inserir referência correspondente.*
