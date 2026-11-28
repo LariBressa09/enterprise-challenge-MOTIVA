@@ -32,7 +32,7 @@
 
 ---
 
-## Contexto e Problema
+## 1. Contexto e Problema
 
 A **Motiva** é uma das maiores empresas de infraestrutura de mobilidade do Brasil, responsável pela administração e operação de malhas rodoviárias essenciais para o transporte no país. Para garantir a segurança dos motoristas, a fluidez do tráfego e a continuidade das operações, a concessionária depende de uma ampla rede de **Sistemas Inteligentes de Transporte (ITS)**.
 
@@ -44,7 +44,7 @@ Diante desse cenário, surge a questão norteadora da solução:
 
 ---
 
-## Frente 01: Contexto e Problema
+## 2. Frente 01: Contexto e Problema
 
 > **Responsável:** Kelven *(AQUI É SUA PARTE)*
 
@@ -52,9 +52,9 @@ Diante desse cenário, surge a questão norteadora da solução:
 
 ---
 
-## Frente 02 — Base Técnica e Organização dos Dados (Opção A)
+## 3. Frente 02 — Base Técnica e Organização dos Dados (Opção A)
 
-### Frente 02.1. O Problema Atual e a Proposta do CMA
+### 3.1. O Problema Atual e a Proposta do CMA
 Atualmente, as informações dos equipamentos instalados nas rodovias da **Motiva** (câmeras CFTV, painéis PMV, sensores SAT, estações SCA e telefones Callbox) ficam dispersas em planilhas e sistemas isolados. Quando ocorre uma falha, a equipe operacional precisa cruzar dados manualmente para descobrir onde o ativo está instalado, qual é o seu histórico de falhas e qual o impacto na segurança viária.
 
 **Solução Proposta (Cadastro Único e Inteligente):**  
@@ -62,7 +62,7 @@ Cada equipamento passa a ter uma **ficha digital padronizada** dentro do **Centr
 
 ---
 
-### Frente 02.2. Estruturação dos Dados do Ativo (Opção A)
+### 3.2. Estruturação dos Dados do Ativo (Opção A)
 Para facilitar a leitura e a gestão pelas equipes de operação e manutenção, os atributos de cada ativo foram organizados em **quatro blocos lógicos**:
 
 | Bloco de Informação | Atributo (Campo) | Tipo de Dado | Exemplo Realista | Finalidade Operacional na Motiva |
@@ -83,7 +83,7 @@ Para facilitar a leitura e a gestão pelas equipes de operação e manutenção,
 
 ---
 
-### Frente 02.3. Como os Dados São Organizados, Consultados e Atualizados
+### 3.3. Como os Dados São Organizados, Consultados e Atualizados
 Para garantir rapidez na tomada de decisão mesmo com milhares de equipamentos monitorados simultaneamente, o fluxo de dados segue quatro princípios:
 
 * **Consulta Instantânea por Índice (`O(1)`):** Os registros são estruturados em dicionários/tabelas indexadas pelo `id_ativo`. Na prática, isso funciona como o índice de um livro, permitindo localizar a ficha completa de qualquer equipamento em frações de segundo.
@@ -95,14 +95,14 @@ Para garantir rapidez na tomada de decisão mesmo com milhares de equipamentos m
 
 ---
 
-### Frente 02.4. Fluxograma de Processamento e Atualização dos Dados
+### 3.4. Fluxograma de Processamento e Atualização dos Dados
 O diagrama abaixo ilustra o caminho completo da informação desde a leitura no equipamento em campo até a atualização da fila de atendimento no CCO:
 
 ![Fluxograma de Dados e Classificação — Frente 2](docs/fluxograma_frente2_cma.png)
 
 ---
 
-### Frente 02.5. Exemplos de Registros Simulados
+### 3.5. Exemplos de Registros Simulados
 Para demonstrar na prática como o cadastro único orienta a equipe da Motiva, apresentamos três cenários simulados:
 
 #### Exemplo A — Equipamento Saudável (`NORMAL`)
@@ -172,7 +172,7 @@ Para demonstrar na prática como o cadastro único orienta a equipe da Motiva, a
 
 ---
 
-## Frente 03: Arquitetura e Inteligência de Decisão
+## 4. Frente 03: Arquitetura e Inteligência de Decisão
 
 > **Responsável:** Nicole *(AQUI É SUA PARTE)*
 
@@ -180,33 +180,54 @@ Para demonstrar na prática como o cadastro único orienta a equipe da Motiva, a
 
 ---
 
-## Dados e Indicadores
+## 5. Dados e Indicadores
 
 *Seção em desenvolvimento.*
 
 ---
 
-## Arquitetura da Solução
+## 6. Arquitetura da Solução
 
 *Seção em desenvolvimento.*
 
 ---
 
-## Regras de Negócio
+## 7. Regras de Negócio
 
 *Seção em desenvolvimento.*
 
 ---
 
-## Painel Operacional
+## 8. Painel Operacional
 
 *Seção em desenvolvimento.*
 
 ---
 
-## Uso de Computação e IA
+## 9. Uso de Computação e IA
 
-*Seção em desenvolvimento.*
+A solução do **Centro Inteligente de Monitoramento de Ativos (CMA)** combina fundamentos clássicos da Ciência da Computação com técnicas de Inteligência Artificial para transformar dados brutos da rodovia em decisões de manutenção rápidas e seguras.
+
+### 9.1. O Papel da Computação na Estruturação e Agilidade do CMA
+Antes de aplicar qualquer inteligência avançada, o sistema precisa organizar grandes volumes de dados com eficiência e baixo custo computacional:
+* **Padronização e Estruturas de Dados:** Uso de registros estruturados (dicionários/JSON e tabelas relacionais) indexados pelo código único do equipamento (`id_ativo`), permitindo localizar o histórico completo de qualquer ativo em frações de segundo (`complexidade O(1)`).
+* **Algoritmos de Busca e Ordenação:** Aplicação de filtros por rodovia, quilômetro ou tipo de equipamento e ordenação automática (`Timsort — complexidade O(n log n)`) para colocar no topo da tela os ativos com maior risco operacional.
+* **Lógica de Decisão Rastreável:** Uso de regras condicionais claras para calcular o **Índice de Saúde (0 a 100)** e cruzar esse resultado com a criticidade do trecho, garantindo que o gestor entenda exatamente o motivo de cada alerta.
+
+### 9.2. O Papel da Inteligência Artificial e Análise Preditiva no CMA
+A Inteligência Artificial atua no CMA para tirar a equipe de manutenção do modo "reativo" (consertar depois que quebra) e levá-la ao modo "preditivo" (agir antes da falha):
+
+* **Detecção de Anomalias Comportamentais:** Identificação de padrões anormais que passariam despercebidos em planilhas comuns — por exemplo, um aumento gradual de temperatura interna combinado com pequenas quedas de comunicação que antecedem a queima de uma fonte.
+* **Evolução Futura (Sprints Seguintes):** Preparação da base de dados para incorporar modelos mais avançados de classificação de risco e assistentes de apoio à decisão para os operadores do Centro de Controle Operacional (CCO).
+
+### 9.3. Uso Ético e Transparente de IA no Desenvolvimento do Projeto
+Em alinhamento com as diretrizes do **Challenge 2026 (Motiva + FIAP)**, o Grupo 18 utilizou ferramentas de Inteligência Artificial Generativa (como ChatGPT e Gemini) exclusivamente como apoio metodológico durante a Sprint 01 para:
+* Estruturar a organização inicial da documentação técnica e revisar a clareza da escrita.
+* Explorar referências bibliográficas, padrões normativos de Sistemas Inteligentes de Transportes (ITS) e comparações de ferramentas de mercado.
+* Validar a coerência matemática das fórmulas propostas para o Índice de Saúde e para a análise de tendências.
+
+> **Nota de Autoria:** Todas as regras de negócio, critérios de criticidade, pesos dos indicadores, cenários simulados e decisões de arquitetura foram definidos, analisados e validados criticamente pelos integrantes do **Grupo 18**, garantindo total domínio técnico sobre a solução apresentada.
+
 
 ---
 
