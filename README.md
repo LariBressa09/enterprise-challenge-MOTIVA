@@ -231,13 +231,13 @@ Em alinhamento com as diretrizes do **Challenge 2026 (Motiva + FIAP)**, o Grupo 
 
 ---
 
-## Planos para a Sprint 2
+## 10. Planos para a Sprint 2
 
 *Seção em desenvolvimento.*
 
 ---
 
-## Referências
+## 11. Referências
 
 
 - `[3]` *Inserir referência correspondente.*
