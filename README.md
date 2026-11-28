@@ -33,9 +33,9 @@
 
 ## Contexto e Problema
 
-A **Motiva** é uma das maiores empresas de infraestrutura de mobilidade do Brasil, responsável pela administração e operação de malhas rodoviárias essenciais para o transporte no país [2]. Para garantir a segurança dos motoristas, a fluidez do tráfego e a continuidade das operações, a concessionária depende de uma ampla rede de **Sistemas Inteligentes de Transporte (ITS)**.
+A **Motiva** é uma das maiores empresas de infraestrutura de mobilidade do Brasil, responsável pela administração e operação de malhas rodoviárias essenciais para o transporte no país. Para garantir a segurança dos motoristas, a fluidez do tráfego e a continuidade das operações, a concessionária depende de uma ampla rede de **Sistemas Inteligentes de Transporte (ITS)**.
 
-Por fazerem uma administração extensa de um número grande de equipamentos, acaba sendo gerado um fluxo contínuo de dados de funcionamento, telemetria e registros de manutenção; porém, essas informações encontram-se **fragmentadas em sistemas heterogêneos e planilhas isoladas** [3][9]. Essa dispersão cria gargalos operacionais críticos que precisam ser solucionados.
+Por fazerem uma administração extensa de um número grande de equipamentos, acaba sendo gerado um fluxo contínuo de dados de funcionamento, telemetria e registros de manutenção; porém, essas informações encontram-se **fragmentadas em sistemas heterogêneos e planilhas isoladas**. Essa dispersão cria gargalos operacionais críticos que precisam ser solucionados.
 
 Diante desse cenário, surge a questão norteadora da solução:
 
