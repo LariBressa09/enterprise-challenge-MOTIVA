@@ -100,8 +100,6 @@ O diagrama abaixo ilustra o caminho completo da informação desde a leitura no 
 
 ![Fluxograma de Dados e Classificação — Frente 2](docs/fluxograma_frente2_cma.png)
 
-*(Nota para o grupo: salve a imagem `fluxograma_frente2_cma.png` dentro da pasta `docs/` do repositório para que ela apareça automaticamente no GitHub).*
-
 ---
 
 ### Frente 02.5. Exemplos de Registros Simulados
