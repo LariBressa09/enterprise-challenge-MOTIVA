@@ -1,3 +1,4 @@
+[README_Frente2.md](https://github.com/user-attachments/files/35548509/README_Frente2.md)
 # Enterprise Challenge - Motiva
 
 > Repositório para a elaboração do Projeto **Enterprise Challenge - Motiva** por alunos da **FIAP**.
@@ -51,9 +52,121 @@ Diante desse cenário, surge a questão norteadora da solução:
 
 ---
 
-## Frente 02: Base Técnica e Organização dos Dados
+## Frente 2 — Base Técnica e Organização dos Dados (Opção A)
 
-> **Responsável:** Aldo *(AQUI É SUA PARTE)*
+### 1. O Problema Atual e a Proposta do CMA
+Atualmente, as informações dos equipamentos instalados nas rodovias da **Motiva** (câmeras CFTV, painéis PMV, sensores SAT, estações SCA e telefones Callbox) ficam dispersas em planilhas e sistemas isolados. Quando ocorre uma falha, a equipe operacional precisa cruzar dados manualmente para descobrir onde o ativo está instalado, qual é o seu histórico de falhas e qual o impacto na segurança viária.
+
+**Solução Proposta (Cadastro Único e Inteligente):**  
+Cada equipamento passa a ter uma **ficha digital padronizada** dentro do **Centro Inteligente de Monitoramento de Ativos (CMA)**, reunindo sua localização exata, grau de criticidade, histórico de manutenções e os sinais vitais enviados pela telemetria em tempo real.
+
+---
+
+### 2. Estruturação dos Dados do Ativo (Opção A)
+Para facilitar a leitura e a gestão pelas equipes de operação e manutenção, os atributos de cada ativo foram organizados em **quatro blocos lógicos**:
+
+| Bloco de Informação | Atributo (Campo) | Tipo de Dado | Exemplo Realista | Finalidade Operacional na Motiva |
+| :--- | :--- | :--- | :--- | :--- |
+| **1. Identificação e Local** | `id_ativo` | Texto (Chave Única) | `PMV-BR116-KM210` | Identifica o equipamento de forma única, evitando erros entre ativos próximos. |
+| **1. Identificação e Local** | `tipo_equipamento` | Texto (Categoria) | `PMV` | Permite filtrar rapidamente por família (`CFTV`, `PMV`, `SAT`, `SCA`, `CALLBOX`). |
+| **1. Identificação e Local** | `rodovia_trecho` | Texto | `BR-116 / Pista Sul` | Define a rodovia e o sentido da pista para despacho correto da viatura. |
+| **1. Identificação e Local** | `km_localizacao` | Número Decimal | `210.5` | Facilita o cálculo de rota e o agrupamento de atendimentos próximos. |
+| **2. Criticidade** | `criticidade_operacional` | Inteiro (`1` a `5`) | `5` | Mede o risco viário caso o ativo pare (nota `5` para túneis, serras e neblina). |
+| **3. Telemetria (Saúde)** | `status_comunicacao` | Texto | `ONLINE` | Indica se o ativo está respondendo ao Centro de Controle Operacional (CCO). |
+| **3. Telemetria (Saúde)** | `temperatura_interna_c` | Número Decimal | `56.4` | Detecta superaquecimento interno antes da queima de placas ou fontes. |
+| **3. Telemetria (Saúde)** | `tensao_alimentacao_v` | Número Decimal | `11.8` | Identifica falhas na rede elétrica, baterias fracas ou problemas no painel solar. |
+| **3. Telemetria (Saúde)** | `disponibilidade_7d` | Percentual (`%`) | `94.2%` | Mede a estabilidade do funcionamento do equipamento nos últimos 7 dias. |
+| **4. Histórico e Decisão** | `alarmes_ultimos_7d` | Número Inteiro | `6` | Diferencia um evento isolado de uma instabilidade recorrente no equipamento. |
+| **4. Histórico e Decisão** | `dias_sem_manutencao` | Número Inteiro | `145` | Controla o desgaste natural e o cumprimento do ciclo preventivo. |
+| **4. Histórico e Decisão** | `indice_saude` | Número (`0` a `100`) | `52.1` | Nota única e visual que resume a condição técnica atual do equipamento. |
+| **4. Histórico e Decisão** | `diagnostico_atual` | Texto | `ATENCAO` | Traduz os indicadores em uma classificação clara (`NORMAL`, `ATENCAO` ou `CRITICO`). |
+
+---
+
+### 3. Como os Dados São Organizados, Consultados e Atualizados
+Para garantir rapidez na tomada de decisão mesmo com milhares de equipamentos monitorados simultaneamente, o fluxo de dados segue quatro princípios:
+
+* **Consulta Instantânea por Índice (`O(1)`):** Os registros são estruturados em dicionários/tabelas indexadas pelo `id_ativo`. Na prática, isso funciona como o índice de um livro, permitindo localizar a ficha completa de qualquer equipamento em frações de segundo.
+* **Filtragem Operacional:** O sistema permite buscar ativos por trecho da rodovia (ex.: *km 200 ao km 250*) ou por categoria (ex.: *todas as câmeras CFTV em estado de atenção*), ajudando a planejar rotas eficientes para as equipes de campo.
+* **Ordenação por Prioridade de Risco (`O(n log n)`):** Utilizando algoritmos eficientes de ordenação (como o *Timsort* nativo do Python), o CMA reorganiza a fila automaticamente para que os equipamentos com maior risco apareçam sempre no topo do painel do operador.
+* **Ciclo Duplo de Atualização:**
+  * **Automática (Telemetria):** Em intervalos regulares (ex.: a cada 5 ou 15 minutos), o sistema recebe temperatura, tensão e disponibilidade, recalculando o Índice de Saúde.
+  * **Por Ordem de Serviço (Manutenção):** Quando a equipe técnica conclui um reparo na rodovia, o registro da manutenção zera o contador `dias_sem_manutencao` e atualiza o histórico do ativo.
+
+---
+
+### 4. Fluxograma de Processamento e Atualização dos Dados
+O diagrama abaixo ilustra o caminho completo da informação desde a leitura no equipamento em campo até a atualização da fila de atendimento no CCO:
+
+![Fluxograma de Dados e Classificação — Frente 2](docs/fluxograma_frente2_cma.png)
+
+*(Nota para o grupo: salve a imagem `fluxograma_frente2_cma.png` dentro da pasta `docs/` do repositório para que ela apareça automaticamente no GitHub).*
+
+---
+
+### 5. Exemplos de Registros Simulados
+Para demonstrar na prática como o cadastro único orienta a equipe da Motiva, apresentamos três cenários simulados:
+
+#### Exemplo A — Equipamento Saudável (`NORMAL`)
+```json
+{
+  "id_ativo": "CFTV-BR116-KM185",
+  "tipo_equipamento": "CFTV",
+  "rodovia_trecho": "BR-116 / Pista Norte",
+  "km_localizacao": 185.0,
+  "criticidade_operacional": 3,
+  "status_comunicacao": "ONLINE",
+  "temperatura_interna_c": 37.5,
+  "tensao_alimentacao_v": 12.4,
+  "disponibilidade_7d": 99.9,
+  "alarmes_ultimos_7d": 0,
+  "dias_sem_manutencao": 25,
+  "indice_saude": 97.9,
+  "diagnostico_atual": "NORMAL"
+}
+```
+* **Interpretação para a Motiva:** Câmera operando dentro dos padrões ideais. Nenhuma ação de campo necessária; apenas monitoramento contínuo.
+
+#### Exemplo B — Equipamento em Degradação (`ATENCAO`)
+```json
+{
+  "id_ativo": "PMV-BR116-KM210",
+  "tipo_equipamento": "PMV",
+  "rodovia_trecho": "BR-116 / Pista Sul",
+  "km_localizacao": 210.5,
+  "criticidade_operacional": 5,
+  "status_comunicacao": "ONLINE",
+  "temperatura_interna_c": 56.4,
+  "tensao_alimentacao_v": 11.8,
+  "disponibilidade_7d": 94.2,
+  "alarmes_ultimos_7d": 6,
+  "dias_sem_manutencao": 145,
+  "indice_saude": 52.1,
+  "diagnostico_atual": "ATENCAO"
+}
+```
+* **Interpretação para a Motiva:** Painel posicionado antes de curva acentuada apresenta aquecimento acima do normal (`56,4 °C`) e 6 quedas rápidas na semana. O sistema recomenda **agendar inspeção preventiva** antes que o equipamento apague.
+
+#### Exemplo C — Equipamento Crítico (`CRITICO`)
+```json
+{
+  "id_ativo": "SCA-BR116-KM242",
+  "tipo_equipamento": "SCA",
+  "rodovia_trecho": "BR-116 / Trecho de Serra",
+  "km_localizacao": 242.8,
+  "criticidade_operacional": 5,
+  "status_comunicacao": "INSTAVEL",
+  "temperatura_interna_c": 58.0,
+  "tensao_alimentacao_v": 10.9,
+  "disponibilidade_7d": 81.0,
+  "alarmes_ultimos_7d": 9,
+  "dias_sem_manutencao": 195,
+  "indice_saude": 7.5,
+  "diagnostico_atual": "CRITICO"
+}
+```
+* **Interpretação para a Motiva:** Estação meteorológica em ponto crítico de neblina com queda grave de bateria (`10,9 V`) e perda de dados. O ativo sobe automaticamente para o **topo da fila de emergência** para atendimento imediato.
+Responsável:** Aldo *(AQUI É SUA PARTE)*
 
 *Espaço reservado para o desenvolvimento da Frente 02.*
 
