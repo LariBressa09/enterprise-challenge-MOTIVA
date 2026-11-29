@@ -174,7 +174,7 @@ Para demonstrar na prática como o cadastro único orienta a equipe da Motiva, a
 
 ## 4. Frente 03: Arquitetura e Inteligência de Decisão
 
-> ### 4.1. Principais camadas de funcionalidade
+### 4.1. Principais camadas de funcionalidade
 
 * Camada de aquisição e ingestão (Baseada no fluxo da imagem):
 	• Recepção: Os registros são recebidos em arquivos/ planilhas para conversão dos dados.
@@ -200,7 +200,7 @@ O painel gerencial consolida as saídas do sistema em três visões principais p
 * Comparação dos índices de saúde: Apresenta rankings e gráficos de barras agrupados por setor, linha ou tipo de equipamento, destacando rapidamente os ativos mais degradados e a distribuição da fila de prioridades.
 * Visualização da localização dos ativos: Utiliza mapas de regiões ou plantas baixas georreferenciadas com marcadores, segundo a criticidade atual, facilitando o deslocamento das equipes de campo.
 
-> ### 4.4.
+### 4.4.
 O diagrama a seguir apresenta a ingestão de dados até a fila de prioridade.
 
 ---
