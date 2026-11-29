@@ -46,9 +46,586 @@ Diante desse cenário, surge a questão norteadora da solução:
 
 ## 2. Frente 01: Contexto e Problema
 
-> **Responsável:** Kelven *(AQUI É SUA PARTE)*
+> **Responsável:** Kelven Carlos Luiz de Souza
 
-*Espaço reservado para o desenvolvimento da Frente 01.*
+### 2.1. Principais Equipamentos Tecnológicos das Operações Rodoviárias
+
+As operações rodoviárias dependem de diferentes Sistemas Inteligentes de Transporte (ITS), responsáveis por coletar informações, monitorar as condições da rodovia, orientar os usuários e apoiar a atuação do Centro de Controle Operacional (CCO).
+
+De acordo com o material oficial do Challenge FIAP × Motiva, os principais equipamentos considerados no contexto do projeto são:
+
+| Equipamento | Função | Contribuição para a segurança e continuidade dos serviços |
+| :--- | :--- | :--- |
+| **CFTV — Circuito Fechado de Televisão** | Câmeras utilizadas para monitorar visualmente os trechos rodoviários. | Permite identificar acidentes, congestionamentos, veículos parados e outras ocorrências, auxiliando o CCO no direcionamento das equipes. |
+| **PMV — Painel de Mensagens Variáveis** | Painéis eletrônicos utilizados para transmitir mensagens aos motoristas. | Comunica informações sobre acidentes, interdições, condições de tráfego e riscos na rodovia. |
+| **SAT — Sistema de Análise de Tráfego** | Sensores e equipamentos responsáveis pela coleta de informações sobre o fluxo de veículos. | Fornece dados de volume, velocidade e classificação dos veículos, apoiando o planejamento e o acompanhamento do tráfego. |
+| **SCA — Sistema de Controle Ambiental** | Estações meteorológicas automatizadas que coletam informações sobre as condições ambientais. | Permite identificar alterações climáticas, como chuva e redução de visibilidade, que podem aumentar os riscos de acidentes. |
+| **Callbox — Telefone de Emergência** | Dispositivos instalados ao longo das rodovias para permitir a comunicação dos usuários com o atendimento da concessionária. | Facilita a solicitação de socorro e o acionamento das equipes operacionais, inclusive em locais com cobertura limitada de telefonia móvel. |
+
+Além desses equipamentos, o material do Challenge também apresenta outras tecnologias utilizadas em operações rodoviárias:
+
+- **Free Flow:** sistema de cobrança eletrônica que utiliza pórticos, antenas e câmeras para identificar veículos sem a necessidade de parada em praças de pedágio convencionais.
+- **HS WIM (High Speed Weigh-in-Motion):** sistema de pesagem de veículos em movimento, utilizado para obter informações sobre o peso dos veículos pesados.
+
+A utilização desses equipamentos permite que a concessionária acompanhe as condições da rodovia e tome decisões com base em informações coletadas em campo. Entretanto, para que esses recursos cumpram suas funções, é necessário garantir sua disponibilidade e seu funcionamento adequado.
+
+A operação da CCR SPVias, por exemplo, apresenta publicamente a utilização de CCO, telefones de emergência, painéis de mensagens variáveis e sistemas de análise de tráfego. Em divulgação institucional, a concessionária informa a quantidade desses equipamentos distribuídos em sua malha rodoviária.
+
+Fontes:
+- [Motiva — Material oficial do Challenge 2026.2](https://www.motiva.com.br/)
+- [Motiva — Serviços da CCR SPVias](https://rodovias.motiva.com.br/spvias/servicos/servicos-ccr/)
+- [Motiva — Estrutura operacional da SPVias](https://rodovias.motiva.com.br/spvias/noticias/2026/agosto/spvias-preve-circulacao-de-mais-de-550-mil-veiculos-pelas-rodovi/)
+
+### 2.2. Falhas Possíveis, Dados de Monitoramento e Impactos Operacionais
+
+Os equipamentos rodoviários estão sujeitos a falhas de hardware, problemas elétricos, interrupções de comunicação, degradação de componentes e inconsistências nas informações coletadas.
+
+A identificação dessas condições depende do acompanhamento de informações técnicas específicas de cada equipamento. Não basta verificar se o ativo está ligado: também é necessário avaliar se está executando corretamente sua função.
+
+A tabela apresenta exemplos de falhas possíveis e informações que poderiam ser utilizadas pelo CMA para identificar problemas.
+
+| Equipamento | Possíveis falhas | Informações que permitem identificar problemas | Impactos da indisponibilidade |
+| :--- | :--- | :--- | :--- |
+| **CFTV** | Perda de imagem, falha de alimentação, câmera desconectada, imagem congelada ou problemas no mecanismo PTZ. | Estado de comunicação, disponibilidade, horário da última imagem recebida, qualidade da imagem e registros de falhas. | Redução da visibilidade do CCO sobre determinado trecho, dificultando a identificação de acidentes e outras ocorrências. |
+| **PMV** | Falha nos módulos de LED, mensagens ilegíveis, perda de comunicação ou falha no controlador. | Estado de comunicação, mensagem solicitada, confirmação da mensagem exibida, temperatura interna e alimentação elétrica. | Motoristas podem deixar de receber informações importantes sobre acidentes, interdições e condições de tráfego. |
+| **SAT** | Falha nos sensores, ausência de leituras, medições inconsistentes ou interrupção da transmissão. | Volume de veículos, velocidade, classificação, frequência de atualização e quantidade de leituras inválidas. | Perda de informações sobre o comportamento do tráfego, prejudicando análises e decisões operacionais. |
+| **SCA** | Falha nos sensores meteorológicos, medições incorretas, perda de comunicação ou ausência de atualização. | Medições de chuva, visibilidade, horário da última leitura, estado de comunicação e histórico das medições. | O CCO pode deixar de receber informações ambientais relevantes para avaliar riscos e orientar ações preventivas. |
+| **Callbox** | Falha no botão de acionamento, problemas de áudio, perda de comunicação ou falha de alimentação. | Resultado de testes funcionais, estado de comunicação, localização, alimentação elétrica e histórico de chamadas. | Dificuldade para o usuário solicitar atendimento emergencial por esse canal. |
+| **Free Flow** | Falha nas câmeras OCR, antenas, comunicação ou identificação dos veículos. | Taxa de leitura de placas, identificação de TAGs, registros de transações e falhas de comunicação. | Erros de identificação, falhas no processamento de cobranças e necessidade de tratamento manual. |
+| **HS WIM** | Falha nos sensores de pesagem, leituras inconsistentes ou problemas de calibração. | Leituras de peso, registros de calibração, frequência das medições e estado de comunicação. | Redução da confiabilidade das informações de pesagem e do apoio à fiscalização. |
+
+#### Principais informações para o monitoramento dos ativos
+
+Para que o CMA consiga identificar anomalias e acompanhar a condição dos equipamentos, algumas categorias de dados são especialmente relevantes:
+
+1. **Disponibilidade:** informa o percentual de tempo em que o equipamento permanece operacional.
+2. **Comunicação:** indica se o equipamento consegue transmitir informações ao sistema central.
+3. **Integridade dos dados:** permite identificar medições ausentes, inconsistentes ou fora dos padrões esperados.
+4. **Histórico de alarmes:** possibilita identificar falhas recorrentes e alterações no comportamento do ativo.
+5. **Dados elétricos:** tensão, alimentação e temperatura, quando disponibilizadas pelo equipamento, podem ajudar a identificar problemas em fontes, baterias e componentes eletrônicos.
+6. **Histórico de manutenção:** registra inspeções, reparos, substituições e intervenções anteriores.
+7. **Tempo de funcionamento:** auxilia na avaliação do desgaste e do ciclo de utilização do equipamento.
+
+A disponibilidade dessas informações depende das características de cada equipamento, dos sensores instalados e das integrações existentes. Portanto, os dados apresentados representam possibilidades de monitoramento que devem ser verificadas para cada família de ativos.
+
+#### Impactos operacionais
+
+A indisponibilidade de um equipamento pode provocar consequências diferentes, dependendo de sua função e localização.
+
+Uma câmera indisponível, por exemplo, reduz a capacidade de acompanhamento visual de um trecho. Já a falha de um painel de mensagens pode impedir a comunicação de um alerta importante aos motoristas.
+
+Por esse motivo, a prioridade de manutenção não deve considerar somente a existência de uma falha ou a quantidade de alarmes. Também precisa considerar a importância do equipamento para a operação e as consequências de sua indisponibilidade.
+
+### 2.3. Manutenção Corretiva, Preventiva e Preditiva
+
+A manutenção de ativos pode ser organizada em diferentes estratégias, conforme o momento em que a intervenção ocorre e as informações utilizadas para determinar sua necessidade.
+
+| Tipo de manutenção | Característica | Exemplo aplicado à operação rodoviária | Vantagens | Limitações |
+| :--- | :--- | :--- | :--- | :--- |
+| **Corretiva** | A intervenção ocorre após a identificação de uma falha. | Substituição de uma câmera CFTV que deixou de transmitir imagens. | Resolve problemas existentes e pode ser adequada para falhas simples ou de baixo impacto. | Pode provocar indisponibilidade inesperada, atendimento emergencial e impactos operacionais. |
+| **Preventiva** | A intervenção é realizada em intervalos planejados, considerando tempo ou utilização do equipamento. | Inspeções periódicas em painéis de mensagens, conectores e sistemas de alimentação. | Ajuda a reduzir falhas associadas ao desgaste e permite programar as intervenções. | Pode gerar intervenções desnecessárias e não identificar problemas que surgem entre as inspeções. |
+| **Preditiva** | A intervenção é planejada a partir da análise da condição do equipamento e da evolução de seus dados. | Identificação de alterações recorrentes na temperatura ou comunicação de um equipamento antes de sua indisponibilidade. | Permite antecipar problemas, priorizar ativos e planejar intervenções com base em evidências. | Depende de dados confiáveis, histórico de funcionamento e critérios adequados de diagnóstico. |
+
+A principal diferença entre as estratégias está no critério utilizado para determinar o momento da intervenção:
+
+- Na **corretiva**, a manutenção ocorre depois que a falha acontece.
+- Na **preventiva**, a manutenção é planejada antecipadamente, seguindo intervalos definidos.
+- Na **preditiva**, a manutenção é orientada pela condição observada e pelos sinais de degradação do equipamento.
+
+#### Benefícios do acompanhamento contínuo
+
+O acompanhamento contínuo permite identificar alterações no comportamento dos ativos antes que uma falha completa aconteça.
+
+Entre seus principais benefícios estão:
+
+- Identificação antecipada de anomalias.
+- Redução de indisponibilidades inesperadas.
+- Identificação de falhas recorrentes.
+- Acompanhamento da evolução da condição dos equipamentos.
+- Melhor planejamento das intervenções.
+- Priorização dos ativos conforme sua criticidade operacional.
+- Melhor utilização das equipes e dos recursos de manutenção.
+- Rastreabilidade entre alertas, diagnósticos, decisões e intervenções.
+
+No contexto do CMA, esse acompanhamento permite que a concessionária deixe de depender exclusivamente de registros de falhas já ocorridas e passe a utilizar informações sobre a condição dos equipamentos para orientar suas decisões de manutenção.
+
+---
+
+### 2.4. Opção A — Análise de Equipamentos Rodoviários
+
+Esta opção aprofunda a análise de cinco equipamentos utilizados nas operações rodoviárias, relacionando suas funções, possíveis problemas, informações monitoráveis e consequências de uma falha.
+
+#### 2.4.1. CFTV — Circuito Fechado de Televisão
+
+**Função:** realizar o monitoramento visual dos trechos rodoviários, permitindo que o CCO acompanhe o tráfego e identifique ocorrências.
+
+**Principais problemas:**
+- Perda de comunicação com o CCO.
+- Falha de alimentação elétrica.
+- Imagem congelada ou indisponível.
+- Obstrução da lente.
+- Falha no mecanismo de movimentação PTZ.
+- Degradação da qualidade da imagem.
+
+**Dados que poderiam ser monitorados:**
+- Identificação e localização da câmera.
+- Estado de disponibilidade.
+- Horário da última imagem recebida.
+- Estado de comunicação.
+- Qualidade da imagem.
+- Histórico de alarmes e reinicializações.
+- Histórico de manutenção.
+
+**Consequências de uma falha:** o CCO pode perder a visibilidade de determinado trecho, dificultando a identificação de acidentes, veículos parados, objetos na pista e congestionamentos.
+
+#### 2.4.2. PMV — Painel de Mensagens Variáveis
+
+**Função:** transmitir informações e orientações aos motoristas por meio de painéis eletrônicos instalados ao longo da rodovia.
+
+**Principais problemas:**
+- Falha nos módulos de LED.
+- Mensagens incompletas ou ilegíveis.
+- Perda de comunicação com o CCO.
+- Problemas no controlador.
+- Falha de alimentação elétrica.
+- Exibição de mensagem diferente daquela solicitada pelo operador.
+
+**Dados que poderiam ser monitorados:**
+- Identificação e localização do painel.
+- Estado de disponibilidade.
+- Mensagem solicitada pelo CCO.
+- Confirmação da mensagem efetivamente exibida.
+- Estado de comunicação.
+- Temperatura interna.
+- Estado de alimentação elétrica.
+- Histórico de comandos e intervenções.
+
+**Consequências de uma falha:** os motoristas podem deixar de receber orientações importantes sobre acidentes, interdições, congestionamentos e condições de segurança.
+
+#### 2.4.3. SAT — Sistema de Análise de Tráfego
+
+**Função:** coletar informações sobre o fluxo de veículos, permitindo acompanhar volume, velocidade e classificação dos veículos.
+
+**Principais problemas:**
+- Sensor sem leitura.
+- Falha de comunicação.
+- Leituras inconsistentes.
+- Erros na classificação dos veículos.
+- Interrupção da transmissão.
+- Descalibração ou degradação dos sensores.
+
+**Dados que poderiam ser monitorados:**
+- Volume de veículos por período.
+- Velocidade média.
+- Classificação por categoria.
+- Frequência de atualização.
+- Quantidade de leituras inválidas.
+- Estado de comunicação.
+- Histórico de calibração e manutenção.
+
+**Consequências de uma falha:** a concessionária pode perder informações relevantes sobre o comportamento do tráfego, prejudicando análises operacionais e a identificação de alterações no fluxo de veículos.
+
+#### 2.4.4. SCA — Sistema de Controle Ambiental
+
+**Função:** monitorar condições ambientais que podem interferir na segurança viária, como chuva e visibilidade.
+
+**Principais problemas:**
+- Falha nos sensores meteorológicos.
+- Leituras incorretas de chuva ou visibilidade.
+- Perda de comunicação.
+- Falha de alimentação.
+- Obstrução ou sujeira nos sensores.
+- Ausência de atualização dos dados.
+
+**Dados que poderiam ser monitorados:**
+- Medições de chuva.
+- Intensidade da precipitação.
+- Condições de visibilidade.
+- Horário da última leitura.
+- Estado de comunicação.
+- Histórico de medições.
+- Registros de inspeção e calibração.
+
+**Consequências de uma falha:** o CCO pode deixar de receber informações ambientais importantes para avaliar condições de risco e orientar ações preventivas.
+
+#### 2.4.5. Callbox — Telefone de Emergência
+
+**Função:** permitir que usuários solicitem assistência diretamente na rodovia, estabelecendo comunicação com o atendimento da concessionária.
+
+**Principais problemas:**
+- Botão de acionamento danificado.
+- Falha de áudio.
+- Interrupção da comunicação.
+- Falha de alimentação.
+- Problema na identificação do ponto de origem.
+- Falha no registro das chamadas.
+
+**Dados que poderiam ser monitorados:**
+- Identificação do dispositivo.
+- Quilômetro e localização.
+- Estado de comunicação.
+- Resultado dos testes periódicos.
+- Estado de alimentação.
+- Data e horário dos testes.
+- Histórico de chamadas e falhas.
+
+**Consequências de uma falha:** o usuário pode encontrar dificuldades para solicitar atendimento emergencial por esse canal, especialmente em locais com pouca cobertura de telefonia móvel.
+
+#### 2.4.6. Síntese da análise dos equipamentos
+
+| Equipamento | Principal dimensão de monitoramento | Exemplo de indicador |
+| :--- | :--- | :--- |
+| CFTV | Disponibilidade e qualidade da imagem | Percentual de disponibilidade |
+| PMV | Comunicação e execução dos comandos | Percentual de comandos confirmados |
+| SAT | Consistência e atualização das medições | Percentual de leituras válidas |
+| SCA | Integridade e atualização das medições ambientais | Tempo desde a última leitura |
+| Callbox | Capacidade de comunicação e acionamento | Percentual de testes funcionais aprovados |
+
+Os indicadores apresentados são propostas para o CMA. Sua utilização depende da disponibilidade dos dados e da definição de parâmetros adequados para cada tipo de equipamento.
+
+---
+
+### 2.5. Opção B — Pesquisa de Soluções Existentes
+
+Esta opção apresenta três soluções de mercado relacionadas ao monitoramento de condição, à gestão de ativos e ao planejamento de manutenção.
+
+A comparação considera funcionalidades, indicadores utilizados, vantagens e limitações, buscando identificar recursos que possam servir de referência para o desenvolvimento do CMA.
+
+#### 2.5.1. TRACTIAN — Monitoramento de Condição e Manutenção
+
+A TRACTIAN oferece sensores e uma plataforma de monitoramento industrial voltada à identificação antecipada de falhas e ao acompanhamento da condição de equipamentos.
+
+**Funcionalidades oferecidas:**
+- Monitoramento de vibração, ultrassom, temperatura, RPM e horímetro.
+- Coleta contínua de informações por sensores.
+- Identificação de padrões anormais de funcionamento com apoio de inteligência artificial.
+- Análise de tendências e histórico dos equipamentos.
+- Classificação de alertas por severidade e criticidade.
+- Diagnóstico assistido e indicação de possíveis causas.
+- Gestão do ciclo de vida das falhas.
+- Integração entre monitoramento e ordens de serviço.
+
+**Indicadores e dados utilizados:**
+
+| Indicador ou dado | Aplicação |
+| :--- | :--- |
+| Vibração RMS | Acompanhar alterações nos níveis de vibração. |
+| Espectro de vibração | Investigar frequências relacionadas a determinados modos de falha. |
+| Temperatura | Identificar elevações anormais de temperatura. |
+| RPM | Relacionar a condição do equipamento com sua rotação. |
+| Ultrassom | Identificar fenômenos como atrito e problemas de lubrificação. |
+| Horímetro | Acompanhar o tempo de funcionamento do equipamento. |
+| MTBF e MTTR | Acompanhar indicadores de confiabilidade e manutenção quando os registros necessários estão disponíveis. |
+| Disponibilidade | Avaliar a proporção do tempo em que os ativos permanecem operacionais. |
+
+**Vantagens:**
+- Monitoramento contínuo por sensores.
+- Identificação antecipada de falhas mecânicas.
+- Análise de tendências e histórico.
+- Priorização de alertas por criticidade.
+- Integração entre detecção, diagnóstico e intervenção.
+
+**Limitações:**
+
+A solução tem foco principal no monitoramento de máquinas e equipamentos industriais, especialmente ativos rotativos, como motores, bombas, ventiladores e compressores.
+
+Por isso, não se deve presumir que seus sensores sejam diretamente aplicáveis a câmeras CFTV, painéis PMV, sensores SAT ou telefones Callbox. Entretanto, seus recursos podem ser úteis para equipamentos auxiliares da infraestrutura rodoviária que possuam componentes mecânicos compatíveis.
+
+**Contribuição potencial para o CMA:** utilizar como referência a coleta contínua de dados, a análise de tendências, a identificação de anomalias e a classificação de alertas por criticidade.
+
+Fonte: [TRACTIAN — Monitoramento de Condição](https://tractian.com/solucoes/monitoramento-condicao).
+
+#### 2.5.2. IBM Maximo Application Suite — Asset Performance Management
+
+A IBM oferece o Maximo Application Suite, que possui recursos de Asset Performance Management (APM), voltados à gestão da condição, confiabilidade e desempenho de ativos.
+
+**Funcionalidades oferecidas:**
+- Monitoramento da condição dos ativos.
+- Análise de dados operacionais e históricos.
+- Identificação de anomalias.
+- Análise preditiva.
+- Avaliação da saúde dos equipamentos.
+- Engenharia de confiabilidade.
+- Planejamento de estratégias de manutenção.
+- Recomendações de manutenção com apoio de inteligência artificial.
+
+**Indicadores e dados utilizados:**
+
+| Indicador ou dado | Aplicação |
+| :--- | :--- |
+| Índice de saúde do ativo | Consolidar informações sobre a condição do equipamento. |
+| Tendência de condição | Identificar a evolução ou deterioração do ativo. |
+| Dados operacionais | Relacionar o funcionamento do equipamento com sua condição. |
+| Histórico de manutenção | Identificar recorrências e avaliar intervenções anteriores. |
+| Detecção de anomalias | Identificar desvios no comportamento esperado. |
+| Probabilidade de falha | Apoiar a avaliação de riscos futuros por meio de modelos preditivos. |
+| Criticidade e risco | Apoiar a definição de prioridades de manutenção. |
+
+**Vantagens:**
+- Integração entre gestão de ativos e execução da manutenção.
+- Análise de informações históricas e operacionais.
+- Apoio à manutenção preditiva e baseada em condição.
+- Avaliação de risco e criticidade.
+- Recursos de inteligência artificial para apoiar diagnósticos e decisões.
+
+**Limitações:**
+
+É uma plataforma corporativa abrangente, cuja implantação depende de configuração, integração, qualidade dos dados e adequação aos processos da organização.
+
+A documentação pública consultada não comprova uma integração pronta e específica com os equipamentos ITS da Motiva. Portanto, seria necessário avaliar a compatibilidade com os sistemas e equipamentos existentes.
+
+**Contribuição potencial para o CMA:** utilizar como referência a consolidação de informações de diferentes ativos, o cálculo de indicadores de saúde e a relação entre condição, risco e ações de manutenção.
+
+Fonte: [IBM — Maximo Asset Performance Management](https://www.ibm.com/products/maximo/asset-performance-management).
+
+#### 2.5.3. Bentley AssetWise Inspections — Gestão e Inspeção de Ativos
+
+A Bentley Systems oferece o AssetWise Inspections, uma solução voltada à gestão de inspeções e informações de ativos de infraestrutura de transporte.
+
+**Funcionalidades oferecidas:**
+- Repositório centralizado de informações dos ativos.
+- Registro e acompanhamento de inspeções.
+- Coleta de informações em campo por dispositivos móveis.
+- Armazenamento de imagens, relatórios e históricos.
+- Fluxos de revisão e aprovação.
+- Organização de informações para planejamento de manutenção.
+- Agendamento e acompanhamento de inspeções.
+- Relatórios e painéis de condição dos ativos.
+
+**Indicadores e dados utilizados:**
+
+| Indicador ou dado | Aplicação |
+| :--- | :--- |
+| Histórico de inspeções | Acompanhar as condições observadas ao longo do tempo. |
+| Registros de não conformidades | Identificar problemas encontrados durante inspeções. |
+| Histórico de intervenções | Acompanhar reparos e atividades executadas. |
+| Dados de localização e identificação | Organizar os ativos e facilitar sua consulta. |
+| Condição registrada | Apoiar a avaliação da necessidade de manutenção. |
+| Relatórios e evidências | Garantir rastreabilidade das avaliações e intervenções. |
+| Inspeções pendentes ou vencidas | Apoiar o planejamento das atividades de campo. |
+
+**Vantagens:**
+- Centralização das informações dos ativos.
+- Histórico estruturado de inspeções.
+- Registro de evidências em campo.
+- Organização de relatórios.
+- Apoio ao planejamento de intervenções.
+- Rastreabilidade das atividades de manutenção.
+
+**Limitações:**
+
+Seu foco está na inspeção e gestão de ativos de infraestrutura, incluindo pontes e outros elementos de transporte. Não é, por si só, uma solução equivalente a um sistema de telemetria contínua para sensores eletrônicos de CFTV, PMV, SAT, SCA e Callbox.
+
+**Contribuição potencial para o CMA:** utilizar como referência para estruturar inspeções, históricos, evidências, relatórios e registros de manutenção dos ativos rodoviários.
+
+Fonte: [Bentley Systems — AssetWise Inspections](https://www.bentley.com/products/assetwise-inspections/).
+
+#### 2.5.4. Comparação das Soluções
+
+| Critério | TRACTIAN | IBM Maximo APM | Bentley AssetWise |
+| :--- | :--- | :--- | :--- |
+| Monitoramento contínuo por sensores | Forte | Possível, conforme integração e configuração | Não é o foco principal |
+| Análise de condição | Forte | Forte | Baseada principalmente em inspeções e registros |
+| Inteligência artificial | Sim | Sim | Não é o foco principal |
+| Gestão de inspeções | Recursos relacionados à confiabilidade | Integrável à gestão de ativos | Forte |
+| Histórico de manutenção | Sim | Sim | Sim |
+| Priorização por criticidade | Sim | Sim | Apoia o planejamento priorizado |
+| Adequação direta aos equipamentos ITS da Motiva | Não comprovada | Depende de integração e configuração | Não comprovada como solução de telemetria desses equipamentos |
+
+#### 2.5.5. Contribuições das Soluções para o CMA
+
+As três soluções apresentam abordagens complementares:
+
+- **TRACTIAN:** demonstra como dados coletados continuamente podem ser analisados para identificar sinais de falha e gerar alertas priorizados.
+- **IBM Maximo:** demonstra como integrar informações de condição, histórico, risco e manutenção em uma plataforma corporativa.
+- **Bentley AssetWise:** demonstra a importância de organizar inspeções, evidências, relatórios e histórico de intervenções.
+
+Para o CMA, essas abordagens podem servir como referências para a construção de uma solução que reúna:
+
+1. **Aquisição:** recebimento de informações dos equipamentos e sistemas existentes.
+2. **Monitoramento:** acompanhamento de disponibilidade, comunicação e variáveis específicas de cada tecnologia.
+3. **Diagnóstico:** identificação de anomalias e comparação do comportamento atual com o histórico.
+4. **Gestão:** registro de inspeções, intervenções e ordens de serviço.
+5. **Priorização:** avaliação da condição do equipamento, criticidade e impacto operacional.
+
+A pesquisa não identificou evidências públicas de que a Motiva utilize qualquer uma das três plataformas. A comparação tem como finalidade identificar funcionalidades existentes no mercado que possam orientar o desenvolvimento do CMA.
+
+---
+
+### 2.6. Opção C — Análise de Cenários Operacionais
+
+Esta opção apresenta três cenários hipotéticos para demonstrar como o CMA poderia interpretar informações técnicas e recomendar ações de manutenção.
+
+Os cenários representam as condições **normal, de atenção e crítica** de um equipamento CFTV.
+
+Os valores são simulados e têm finalidade exclusivamente ilustrativa. Não representam medições reais, limites oficiais ou registros históricos da Motiva.
+
+#### 2.6.1. Cenário Normal
+
+**Situação:** a câmera CFTV está funcionando corretamente e transmite imagens continuamente ao CCO.
+
+| Dado monitorado | Valor simulado |
+| :--- | :--- |
+| Disponibilidade nos últimos 30 dias | 99,8% |
+| Tempo desde a última comunicação | 5 segundos |
+| Falhas de comunicação nas últimas 24 horas | 0 |
+| Imagem recebida | Normal |
+| Alarmes técnicos nas últimas 24 horas | 0 |
+| Histórico recente de manutenção | Sem ocorrências relevantes |
+
+**Interpretação:** os dados indicam funcionamento dentro do comportamento esperado. Não existem sinais relevantes de degradação ou indisponibilidade.
+
+**Riscos:** baixo risco de indisponibilidade identificado pelos dados apresentados, embora ainda exista a possibilidade de falhas inesperadas.
+
+**Ações recomendadas pelo CMA:**
+- Manter o monitoramento contínuo.
+- Preservar o histórico de funcionamento.
+- Executar as inspeções preventivas programadas.
+- Não abrir uma intervenção corretiva sem evidências de falha.
+
+#### 2.6.2. Cenário de Atenção
+
+**Situação:** a câmera permanece operacional, mas apresenta interrupções de comunicação mais frequentes do que o habitual.
+
+| Dado monitorado | Valor simulado |
+| :--- | :--- |
+| Disponibilidade nos últimos 30 dias | 96,5% |
+| Tempo desde a última comunicação | 45 segundos |
+| Falhas de comunicação nas últimas 24 horas | 8 |
+| Imagem recebida | Disponível, com interrupções |
+| Alarmes técnicos nas últimas 24 horas | 8 |
+| Histórico recente de manutenção | Uma intervenção no último mês |
+
+**Interpretação:** a câmera ainda está operacional, mas a recorrência das falhas de comunicação pode indicar degradação de algum componente ou problema na infraestrutura de comunicação.
+
+O fato de o equipamento continuar transmitindo imagens não significa que sua condição esteja normal. A repetição das falhas é um sinal que merece investigação.
+
+**Riscos:**
+- Interrupções futuras mais prolongadas.
+- Perda temporária da visualização do trecho.
+- Possibilidade de indisponibilidade durante uma ocorrência operacional.
+
+**Ações recomendadas pelo CMA:**
+- Registrar a condição de atenção.
+- Aumentar a frequência de acompanhamento.
+- Verificar conectores, alimentação e infraestrutura de comunicação.
+- Comparar os registros atuais com o histórico de falhas.
+- Programar uma inspeção técnica.
+- Registrar o resultado da inspeção no histórico do equipamento.
+
+#### 2.6.3. Cenário Crítico
+
+**Situação:** a câmera perdeu completamente a comunicação com o CCO e não transmite imagens.
+
+| Dado monitorado | Valor simulado |
+| :--- | :--- |
+| Disponibilidade nos últimos 30 dias | 82% |
+| Tempo desde a última comunicação | 2 horas |
+| Falhas de comunicação nas últimas 24 horas | 35 |
+| Imagem recebida | Indisponível |
+| Alarmes técnicos nas últimas 24 horas | 35 |
+| Histórico recente de manutenção | Falhas recorrentes |
+
+**Interpretação:** o equipamento está indisponível. A perda de comunicação e a ausência de imagens representam uma falha que compromete diretamente a capacidade de monitoramento do trecho.
+
+**Riscos:**
+- Redução da visibilidade operacional do CCO.
+- Dificuldade de identificar acidentes e ocorrências.
+- Possível atraso no direcionamento das equipes de atendimento.
+- Maior exposição operacional caso o trecho não possua cobertura alternativa.
+
+**Ações recomendadas pelo CMA:**
+- Gerar alerta de criticidade elevada.
+- Priorizar o atendimento técnico.
+- Verificar alimentação, conectividade e estado físico do equipamento.
+- Avaliar se existe outra câmera cobrindo o trecho.
+- Registrar a indisponibilidade e comunicar as áreas responsáveis.
+- Acompanhar a execução da manutenção até a recuperação.
+- Confirmar o retorno da transmissão de imagens após o reparo.
+
+#### 2.6.4. Comparação dos Cenários
+
+| Critério | Normal | Atenção | Crítico |
+| :--- | :--- | :--- | :--- |
+| Disponibilidade | 99,8% | 96,5% | 82% |
+| Comunicação | Estável | Intermitente | Indisponível |
+| Imagem | Normal | Com interrupções | Indisponível |
+| Alarmes | Nenhum | Recorrentes | Frequentes |
+| Risco operacional | Baixo | Moderado | Elevado |
+| Ação recomendada | Monitorar | Inspecionar | Priorizar atendimento |
+
+Os limites numéricos utilizados são exemplos didáticos. Para aplicação em produção, seria necessário estabelecer parâmetros técnicos adequados a cada equipamento, considerando especificações dos fabricantes, histórico de funcionamento, condições de instalação e criticidade operacional.
+
+#### 2.6.5. Relação entre Condição, Criticidade e Decisão
+
+O CMA não deve classificar os ativos considerando somente a quantidade de alarmes.
+
+Duas câmeras podem apresentar a mesma quantidade de falhas em determinado período, mas uma pode estar instalada em um trecho com cobertura redundante, enquanto a outra pode ser a única câmera de uma região de elevada importância operacional.
+
+Por isso, a classificação deve considerar três dimensões:
+
+1. **Condição do equipamento:** disponibilidade, comunicação, qualidade dos dados e histórico de falhas.
+2. **Criticidade operacional:** importância daquele equipamento para a segurança e continuidade da operação.
+3. **Consequência da falha:** impacto esperado caso o equipamento deixe de funcionar.
+
+A combinação dessas dimensões permite diferenciar falhas técnicas de baixo impacto de indisponibilidades que exigem atendimento prioritário.
+
+---
+
+### 2.7. Síntese da Frente 01
+
+A pesquisa demonstra que os equipamentos tecnológicos rodoviários possuem funções diferentes, mas todos contribuem para a segurança, a fluidez do tráfego e a continuidade da operação.
+
+O monitoramento precisa considerar as características de cada ativo. Enquanto uma câmera exige acompanhamento da disponibilidade e qualidade da imagem, um sistema de análise de tráfego exige avaliação da consistência das medições, e um painel de mensagens variáveis exige confirmação de que as mensagens foram efetivamente exibidas.
+
+Os três aprofundamentos contribuem de formas complementares para o entendimento do problema:
+
+| Aprofundamento | Resultado | Contribuição para o CMA |
+| :--- | :--- | :--- |
+| **Opção A — Análise de equipamentos** | Identificação das funções, falhas, dados monitoráveis e impactos de cinco tecnologias. | Define quais informações devem ser acompanhadas em cada tipo de ativo. |
+| **Opção B — Soluções existentes** | Comparação entre TRACTIAN, IBM Maximo e Bentley AssetWise. | Identifica funcionalidades e referências tecnológicas para orientar a solução. |
+| **Opção C — Cenários operacionais** | Desenvolvimento de três situações simuladas de funcionamento de um equipamento. | Demonstra como os dados podem ser interpretados e convertidos em ações de manutenção. |
+
+O principal desafio do monitoramento de ativos rodoviários não está apenas em identificar se um equipamento está ligado ou desligado, mas em compreender sua condição e a consequência operacional de uma possível falha.
+
+Dessa forma, o CMA deve funcionar como uma ferramenta de apoio à decisão, reunindo dados técnicos, histórico de manutenção e criticidade operacional para identificar anomalias, acompanhar a evolução da condição dos ativos e orientar as equipes sobre quais equipamentos precisam de atenção ou intervenção prioritária.
+
+### 2.8. Limitações e Informações Não Confirmadas
+
+Para diferenciar informações documentadas de propostas técnicas, é necessário registrar algumas limitações da pesquisa:
+
+| Informação | Situação identificada |
+| :--- | :--- |
+| Existência de CFTV, PMV, SAT e Callbox em operações da Motiva | Confirmada por materiais institucionais públicos. |
+| Utilização de SCA e demais tecnologias apresentadas no Challenge | Descrita no material oficial do projeto. |
+| Quantidade total de cada tipo de equipamento em toda a Motiva | Não foi identificado um inventário consolidado de todas as concessões. |
+| Histórico real de falhas dos equipamentos | Não foi identificado um conjunto público de ocorrências técnicas detalhadas. |
+| MTBF e MTTR reais dos ativos | Não foram encontrados indicadores consolidados para os equipamentos analisados. |
+| Sensores e variáveis efetivamente disponíveis em cada ativo | Não há documentação pública suficiente para confirmar todos os sinais propostos. |
+| Software de gestão de manutenção utilizado pela Motiva | Não foi possível confirmar publicamente o nome e as funcionalidades completas da plataforma. |
+| Utilização de TRACTIAN, IBM Maximo ou Bentley pela Motiva | Não foi encontrada evidência pública que confirme a adoção dessas soluções. |
+| Limites oficiais para classificação normal, atenção e crítica | Não foram identificados parâmetros públicos específicos para todos os equipamentos analisados. |
+
+As lacunas identificadas não impedem o desenvolvimento da proposta. O próprio Challenge permite a utilização de dados simulados, desde que sejam identificados como simulações e apresentem coerência técnica.
+
+Para avançar no desenvolvimento do CMA, seria importante obter, quando disponíveis, o inventário de ativos, os históricos de alarmes e manutenção, os parâmetros técnicos dos equipamentos e os critérios de criticidade utilizados pelas equipes operacionais.
+
+### 2.9. Referências da Frente 01
+
+**Documentação institucional e materiais da Motiva**
+
+- **MOTIVA; FIAP.** *Documento Oficial Challenge 2026 — Centro Inteligente de Monitoramento de Ativos Rodoviários (CMA).* Material disponibilizado para o desenvolvimento do desafio.
+- **MOTIVA — CCR SPVIAS.** *Serviços — Callbox e Centro de Controle Operacional.* Disponível em: https://rodovias.motiva.com.br/spvias/servicos/servicos-ccr/
+- **MOTIVA — CCR SPVIAS.** *SPVias prevê circulação de mais de 550 mil veículos pelas rodovias do interior sudoeste paulista no feriado da Independência.* Disponível em: https://rodovias.motiva.com.br/spvias/noticias/2026/agosto/spvias-preve-circulacao-de-mais-de-550-mil-veiculos-pelas-rodovi/
+- **MOTIVA AUTOBAN.** *Carta de Serviços ao Usuário.* Disponível em: https://rodovias.motiva.com.br/content/dam/conteudo-multicanal/rodovias/conteudo/pt/midia/autoban/carta-aos-usuarios/CARTA%20DE%20SERVI%C3%87OS%20AO%20USU%C3%81RIO%20-%20Atualizada_jan_2026.pdf
+
+**Soluções de monitoramento e gestão de ativos**
+
+- **TRACTIAN.** *Monitoramento de Condição para Confiabilidade Industrial.* Disponível em: https://tractian.com/solucoes/monitoramento-condicao
+- **TRACTIAN.** *Detecção de Falhas com IA para Manutenção Preditiva.* Disponível em: https://tractian.com/solucoes/deteccao-de-falhas
+- **IBM.** *Maximo Application Suite — Asset Performance Management.* Disponível em: https://www.ibm.com/products/maximo/asset-performance-management
+- **IBM.** *Analyzing Predictive Maintenance Data.* Disponível em: https://www.ibm.com/docs/en/ma-pmis?topic=analyzing-predictive-maintenance-data
+- **BENTLEY SYSTEMS.** *AssetWise Inspections.* Disponível em: https://www.bentley.com/products/assetwise-inspections/
 
 ---
 
