@@ -174,9 +174,34 @@ Para demonstrar na prática como o cadastro único orienta a equipe da Motiva, a
 
 ## 4. Frente 03: Arquitetura e Inteligência de Decisão
 
-> **Responsável:** Nicole *(AQUI É SUA PARTE)*
+> ### 4.1. Principais camadas de funcionalidade
 
-*Espaço reservado para o desenvolvimento da Frente 03.*
+* Camada de aquisição e ingestão (Baseada no fluxo da imagem):
+	• Recepção: Os registros são recebidos em arquivos/ planilhas para conversão dos dados.
+	• Padronização e validação: Converte as entradas para o formato JSON e valida integridade, tipos e faixas aceitáveis. Dados corrompidos são rejeitados com feedback imediato; dados válidos seguem para o banco.
+* Camada de armazenamento e organização:
+	• Persistência inicial: Todo novo registro entra na base de equipamentos com criticidade zero (estado neutro), aguardando enriquecimento.
+	• Estruturação: Separa dados cadastrais (tipo de ativo, localização, especificações) de séries temporais (histórico de medições).
+* Camada de processamento e diagnóstico:
+	• Motor de regras e análise: Cruza as medições atuais com limites operacionais e histórico para detectar anomalias e calcular o índice de saúde.
+	• Atualização de registro: Sobrescreve a criticidade inicial no banco de dados conforme os atributos do equipamento e seu estado atual, definindo sua posição na fila de manutenção.
+
+### 4.2. Combinação de variáveis para recomendações de manutenção
+
+Para transformar dados brutos em ações práticas, o motor de decisão cruza três dimensões em uma Matriz de Priorização:
+1. Condição do equipamento (Índice de Saúde - 0 a 100%): Mede o estado físico atual com base nos desvios dos sensores em relação à operação normal.
+2. Risco de falha: Avalia a velocidade de degradação (tendência) e a probabilidade de quebra no curto prazo.
+3. Criticidade operacional: Reflete o impacto da parada daquele ativo específico na produção, segurança ou meio ambiente (conforme os atributos de cada tipo de equipamento).
+
+### 4.3. Apresentação dos resultados aos gestores
+
+O painel gerencial consolida as saídas do sistema em três visões principais para facilitar a tomada de decisão:
+* Gráficos de tendências: Exibem a evolução temporal dos parâmetros críticos (ex.: aumento gradual de temperatura) e projetam o tempo estimado até a falha, permitindo agir antes da quebra.
+* Comparação dos índices de saúde: Apresenta rankings e gráficos de barras agrupados por setor, linha ou tipo de equipamento, destacando rapidamente os ativos mais degradados e a distribuição da fila de prioridades.
+* Visualização da localização dos ativos: Utiliza mapas de regiões ou plantas baixas georreferenciadas com marcadores, segundo a criticidade atual, facilitando o deslocamento das equipes de campo.
+
+> ### 4.4.
+O diagrama a seguir apresenta a ingestão de dados até a fila de prioridade.
 
 ---
 
