@@ -24,7 +24,8 @@
 4. [Frente 03: Arquitetura e Inteligência de Decisão](#4-frente-03-arquitetura-e-inteligência-de-decisão)
 5. [Uso de Computação e IA](#5-uso-de-computação-e-ia)
 6. [Planos para a Sprint 2](#6-planos-para-a-sprint-2)
-7. [Referências](#7-referências)
+7. [Conclusão](#7-conclusão)
+8. [Referências](#8-referências)
 
 ---
 
@@ -816,9 +817,37 @@ Antes de iniciar a implementação, a equipe fará um estudo comparativo das tec
 
 ---
 
-## 7. Referências
+## 7. Conclusão
 
-### 7.1. Frente 01
+Cada equipamento que para de funcionar em uma rodovia representa mais do que um custo de reparo: é uma câmera que deixa de registrar um acidente, um painel que não alerta sobre congestionamento à frente ou um Callbox que não atende um motorista em situação de emergência. Hoje, as informações que poderiam evitar essas falhas existem, mas estão espalhadas em sistemas e planilhas que não conversam entre si.
+
+O **Centro Inteligente de Monitoramento de Ativos (CMA)** proposto pos nós foi concebido para resolver exatamente todos esses problemas: reunir os dados dos ativos rodoviários em uma base única, avaliar continuamente a condição de cada equipamento e indicar, de forma clara e justificada, **onde, quando e por que** a equipe de manutenção deve agir.
+
+### 7.1. Por que escolher o CMA do nosso grupo
+
+* **Solução pensada para a realidade da rodovia:** o CMA não é uma ferramenta industrial genérica adaptada. A modelagem foi construída a partir dos equipamentos que a Motiva efetivamente opera — CFTV, PMV, SAT, SCA e Callbox —, considerando suas falhas típicas, seus dados de monitoramento e o impacto operacional de cada parada.
+* **Decisões explicáveis, não "caixas-pretas":** o Índice de Saúde e a Matriz de Priorização seguem regras e pesos transparentes. O gestor sabe exatamente por que um ativo foi classificado como `ATENCAO` ou `CRITICO`, o que gera confiança na ferramenta e facilita auditorias e prestação de contas.
+* **Prioridade orientada por risco real:** a fila de manutenção não considera apenas o estado do equipamento, mas cruza condição, tendência de degradação e criticidade operacional do trecho. Assim, recursos limitados de equipes e peças são direcionados para onde o risco à segurança e à operação é maior.
+* **Da manutenção reativa à preditiva:** a análise de tendência permite antecipar falhas antes que elas interrompam o serviço, reduzindo deslocamentos emergenciais, tempo de indisponibilidade e custos com reparos corretivos.
+* **Inspirado no mercado, ajustado à Motiva:** analisamos soluções consolidadas, como TRACTIAN, IBM Maximo e Bentley AssetWise, incorporando suas melhores práticas — monitoramento contínuo, índices de saúde e gestão de inspeções — em uma proposta mais enxuta e direcionada às operações rodoviárias específicas à Motiva.
+
+### 7.2. Valor Entregue à Motiva
+
+| Benefício | Como o nosso CMA entrega |
+| :--- | :--- |
+| **Mais segurança ao usuário** | Equipamentos críticos para a segurança viária são identificados e priorizados antes de falharem. |
+| **Maior disponibilidade dos ativos** | Alertas antecipados reduzem o tempo em que câmeras, painéis e sensores ficam inoperantes. |
+| **Redução de custos operacionais** | Menos intervenções emergenciais e melhor planejamento de equipes, rotas e peças de reposição. |
+| **Gestão baseada em dados** | Painel com tendências, rankings e localização dos ativos apoia decisões rápidas e fundamentadas. |
+| **Rastreabilidade e conformidade** | Histórico de condição e de intervenções registrado por ativo, apoiando auditorias e indicadores de nível de serviço. |
+
+> **Em resumo:** o nosso CMA transforma dados dispersos em decisões de manutenção inteligentes, rastreáveis e orientadas por risco. Mais do que um painel de monitoramento, é uma ferramenta de gestão que ajuda a Motiva a proteger quem trafega pelas suas rodovias, otimizar seus recursos e manter a excelência operacional que é referência no setor.
+
+---
+
+## 8. Referências
+
+### 8.1. Frente 01
 
 * **CORMEN, Thomas H. et al.** *Algoritmos: Teoria e Prática*. 3. ed. Rio de Janeiro: Elsevier, 2012.  
   *Aplicação no projeto:* Fundamentação teórica sobre estruturas de dados, tabelas hash para busca em tempo constante $O(1)$ e análise de eficiência de algoritmos de ordenação $O(n \log n)$.
@@ -838,7 +867,7 @@ Antes de iniciar a implementação, a equipe fará um estudo comparativo das tec
 * **PRESSMAN, Roger S.; MAXIM, Bruce R.** *Engenharia de Software: Uma Abordagem Profissional*. 8. ed. Porto Alegre: AMGH, 2016.  
   *Aplicação no projeto:* Boas práticas de documentação técnica, rastreabilidade de requisitos e modelagem de fluxos de dados para sistemas de apoio à decisão.
 
-### 7.2. Frente 02
+### 8.2. Frente 02
 
 * **CORMEN, Thomas H. et al.** *Algoritmos: Teoria e Prática*. 3. ed. Rio de Janeiro: Elsevier, 2012.  
   *Aplicação no projeto:* Fundamentação teórica sobre estruturas de dados, tabelas hash para busca em tempo constante $O(1)$ e análise de eficiência de algoritmos de ordenação $O(n \log n)$.
@@ -858,7 +887,7 @@ Antes de iniciar a implementação, a equipe fará um estudo comparativo das tec
 * **PRESSMAN, Roger S.; MAXIM, Bruce R.** *Engenharia de Software: Uma Abordagem Profissional*. 8. ed. Porto Alegre: AMGH, 2016.  
   *Aplicação no projeto:* Boas práticas de documentação técnica, rastreabilidade de requisitos e modelagem de fluxos de dados para sistemas de apoio à decisão.
 
-### 7.3. Documentação Institucional do Desafio
+### 8.3. Documentação Institucional do Desafio
 
 * **MOTIVA; FIAP.** *Documento Oficial Challenge 2026 — Centro Inteligente de Monitoramento de Ativos Rodoviários (CMA)*. São Paulo: FIAP, 2026.  
   *Aplicação no projeto:* Escopo geral do desafio, descrição dos equipamentos rodoviários da Motiva e diretrizes das Frentes 1, 2 e 3 da Sprint 01.
