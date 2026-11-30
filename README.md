@@ -1,4 +1,4 @@
-[README_Frente2.md](https://github.com/user-attachments/files/35548509/README_Frente2.md)
+
 # Enterprise Challenge - Motiva
 
 > Repositório para a elaboração do Projeto **Enterprise Challenge - Motiva** por alunos da **FIAP**.
@@ -610,15 +610,6 @@ As lacunas identificadas não impedem o desenvolvimento da proposta. O próprio 
 
 Para avançar no desenvolvimento do CMA, seria importante obter, quando disponíveis, o inventário de ativos, os históricos de alarmes e manutenção, os parâmetros técnicos dos equipamentos e os critérios de criticidade utilizados pelas equipes operacionais.
 
-### 2.9. Referências da Frente 01
-
-**Documentação institucional e materiais da Motiva**
-
-- **MOTIVA; FIAP.** *Documento Oficial Challenge 2026 — Centro Inteligente de Monitoramento de Ativos Rodoviários (CMA).* Material disponibilizado para o desenvolvimento do desafio.
-- **MOTIVA — CCR SPVIAS.** *Serviços — Callbox e Centro de Controle Operacional.* Disponível em: https://rodovias.motiva.com.br/spvias/servicos/servicos-ccr/
-- **MOTIVA — CCR SPVIAS.** *SPVias prevê circulação de mais de 550 mil veículos pelas rodovias do interior sudoeste paulista no feriado da Independência.* Disponível em: https://rodovias.motiva.com.br/spvias/noticias/2026/agosto/spvias-preve-circulacao-de-mais-de-550-mil-veiculos-pelas-rodovi/
-- **MOTIVA AUTOBAN.** *Carta de Serviços ao Usuário.* Disponível em: https://rodovias.motiva.com.br/content/dam/conteudo-multicanal/rodovias/conteudo/pt/midia/autoban/carta-aos-usuarios/CARTA%20DE%20SERVI%C3%87OS%20AO%20USU%C3%81RIO%20-%20Atualizada_jan_2026.pdf
-
 **Soluções de monitoramento e gestão de ativos**
 
 - **TRACTIAN.** *Monitoramento de Condição para Confiabilidade Industrial.* Disponível em: https://tractian.com/solucoes/monitoramento-condicao
@@ -835,7 +826,12 @@ Em alinhamento com as diretrizes do **Challenge 2026 (Motiva + FIAP)**, o Grupo 
 
 ## 10. Planos para a Sprint 2
 
-*Seção em desenvolvimento.*
+Plano de Trabalho para a Sprint 02
+Etapa	Funcionalidade a Desenvolver	Tecnologias Previstas	Entregável
+1. Base de Dados	Gerador de dataset simulado realista (30+ ativos com histórico de 30 dias).	Python, Pandas, JSON/CSV	Base de dados estruturada.
+2. Motor Analítico	Implementação das funções de Índice de Saúde, Matriz de Risco e Regressão Linear.	Python, NumPy / Scikit-learn	Módulo de diagnóstico.
+3. Estrutura e Busca	Algoritmos de busca por ID/trecho e ordenação por prioridade de atendimento.	Python (Estruturas de Dados)	API / CLI de consulta.
+4. Dashboard Visual	Painel web interativo com gráficos de tendência, ranking e status dos ativos.	Streamlit ou Flask + Plotly	Protótipo funcional v1.
 
 ---
 
@@ -848,6 +844,23 @@ Em alinhamento com as diretrizes do **Challenge 2026 (Motiva + FIAP)**, o Grupo 
 Este arquivo reúne as fontes técnicas, normativas e acadêmicas utilizadas na pesquisa e especificação do **Centro Inteligente de Monitoramento de Ativos Rodoviários (CMA)**.
 
 ---
+
+## Frente 1 — Base Técnica
+
+**Documentação institucional e materiais da Motiva**
+
+- **MOTIVA; FIAP.** *Documento Oficial Challenge 2026 — Centro Inteligente de Monitoramento de Ativos Rodoviários (CMA).* Material disponibilizado para o desenvolvimento do desafio.
+- **MOTIVA — CCR SPVIAS.** *Serviços — Callbox e Centro de Controle Operacional.* Disponível em: https://rodovias.motiva.com.br/spvias/servicos/servicos-ccr/
+- **MOTIVA — CCR SPVIAS.** *SPVias prevê circulação de mais de 550 mil veículos pelas rodovias do interior sudoeste paulista no feriado da Independência.* Disponível em: https://rodovias.motiva.com.br/spvias/noticias/2026/agosto/spvias-preve-circulacao-de-mais-de-550-mil-veiculos-pelas-rodovi/
+- **MOTIVA AUTOBAN.** *Carta de Serviços ao Usuário.* Disponível em: https://rodovias.motiva.com.br/content/dam/conteudo-multicanal/rodovias/conteudo/pt/midia/autoban/carta-aos-usuarios/CARTA%20DE%20SERVI%C3%87OS%20AO%20USU%C3%81RIO%20-%20Atualizada_jan_2026.pdf
+
+**Soluções de monitoramento e gestão de ativos**
+
+- **TRACTIAN.** *Monitoramento de Condição para Confiabilidade Industrial.* Disponível em: https://tractian.com/solucoes/monitoramento-condicao
+- **TRACTIAN.** *Detecção de Falhas com IA para Manutenção Preditiva.* Disponível em: https://tractian.com/solucoes/deteccao-de-falhas
+- **IBM.** *Maximo Application Suite — Asset Performance Management.* Disponível em: https://www.ibm.com/products/maximo/asset-performance-management
+- **IBM.** *Analyzing Predictive Maintenance Data.* Disponível em: https://www.ibm.com/docs/en/ma-pmis?topic=analyzing-predictive-maintenance-data
+- **BENTLEY SYSTEMS.** *AssetWise Inspections.* Disponível em: https://www.bentley.com/products/assetwise-inspections/
 
 ## Frente 2 — Base Técnica, Estruturação de Dados e Algoritmos
 
@@ -868,8 +881,6 @@ Este arquivo reúne as fontes técnicas, normativas e acadêmicas utilizadas na 
 
 * **PRESSMAN, Roger S.; MAXIM, Bruce R.** *Engenharia de Software: Uma Abordagem Profissional*. 8. ed. Porto Alegre: AMGH, 2016.  
   *Aplicação no projeto:* Boas práticas de documentação técnica, rastreabilidade de requisitos e modelagem de fluxos de dados para sistemas de apoio à decisão.
-
----
 
 ## Documentação Institucional do Desafio
 
