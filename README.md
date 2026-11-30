@@ -18,17 +18,13 @@
 
 ## Sumário
 
-- [Contexto e Problema](#contexto-e-problema)
-- [Frente 01: Contexto e Problema](#frente-01-contexto-e-problema)
-- [Frente 02: Base Técnica e Organização dos Dados](#frente-02-base-técnica-e-organização-dos-dados)
-- [Frente 03: Arquitetura e Inteligência de Decisão](#frente-03-arquitetura-e-inteligência-de-decisão)
-- [Dados e Indicadores](#dados-e-indicadores)
-- [Arquitetura da Solução](#arquitetura-da-solução)
-- [Regras de Negócio](#regras-de-negócio)
-- [Painel Operacional](#painel-operacional)
-- [Uso de Computação e IA](#uso-de-computação-e-ia)
-- [Planos para a Sprint 2](#planos-para-a-sprint-2)
-- [Referências](#referências)
+1. [Contexto e Problema](#1-contexto-e-problema)
+2. [Frente 01: Contexto e Problema](#2-frente-01-contexto-e-problema)
+3. [Frente 02: Base Técnica e Organização dos Dados](#3-frente-02-base-técnica-e-organização-dos-dados)
+4. [Frente 03: Arquitetura e Inteligência de Decisão](#4-frente-03-arquitetura-e-inteligência-de-decisão)
+5. [Uso de Computação e IA](#5-uso-de-computação-e-ia)
+6. [Planos para a Sprint 2](#6-planos-para-a-sprint-2)
+7. [Referências](#7-referências)
 
 ---
 
@@ -36,7 +32,7 @@
 
 A **Motiva** é uma das maiores empresas de infraestrutura de mobilidade do Brasil, responsável pela administração e operação de malhas rodoviárias essenciais para o transporte no país. Para garantir a segurança dos motoristas, a fluidez do tráfego e a continuidade das operações, a concessionária depende de uma ampla rede de **Sistemas Inteligentes de Transporte (ITS)**.
 
-Por fazerem uma administração extensa de um número grande de equipamentos, acaba sendo gerado um fluxo contínuo de dados de funcionamento, telemetria e registros de manutenção; porém, essas informações encontram-se **fragmentadas em sistemas heterogêneos e planilhas isoladas**. Essa dispersão cria gargalos operacionais críticos que precisam ser solucionados.
+Por fazerem uma administração extensa de um número grande de equipamentos, acaba sendo gerado um fluxo contínuo de dados de funcionamento, telemetria e registros de manutenção; porém, essas informações encontram-se fragmentadas em sistemas heterogêneos e planilhas isoladas. Essa dispersão cria gargalos operacionais críticos que precisam ser solucionados.
 
 Diante desse cenário, surge a questão norteadora da solução:
 
@@ -45,8 +41,6 @@ Diante desse cenário, surge a questão norteadora da solução:
 ---
 
 ## 2. Frente 01: Contexto e Problema
-
-> **Responsável:** Kelven Carlos Luiz de Souza
 
 ### 2.1. Principais Equipamentos Tecnológicos das Operações Rodoviárias
 
@@ -70,11 +64,6 @@ Além desses equipamentos, o material do Challenge também apresenta outras tecn
 A utilização desses equipamentos permite que a concessionária acompanhe as condições da rodovia e tome decisões com base em informações coletadas em campo. Entretanto, para que esses recursos cumpram suas funções, é necessário garantir sua disponibilidade e seu funcionamento adequado.
 
 A operação da CCR SPVias, por exemplo, apresenta publicamente a utilização de CCO, telefones de emergência, painéis de mensagens variáveis e sistemas de análise de tráfego. Em divulgação institucional, a concessionária informa a quantidade desses equipamentos distribuídos em sua malha rodoviária.
-
-Fontes:
-- [Motiva — Material oficial do Challenge 2026.2](https://www.motiva.com.br/)
-- [Motiva — Serviços da CCR SPVias](https://rodovias.motiva.com.br/spvias/servicos/servicos-ccr/)
-- [Motiva — Estrutura operacional da SPVias](https://rodovias.motiva.com.br/spvias/noticias/2026/agosto/spvias-preve-circulacao-de-mais-de-550-mil-veiculos-pelas-rodovi/)
 
 ### 2.2. Falhas Possíveis, Dados de Monitoramento e Impactos Operacionais
 
@@ -333,8 +322,6 @@ Por isso, não se deve presumir que seus sensores sejam diretamente aplicáveis 
 
 **Contribuição potencial para o CMA:** utilizar como referência a coleta contínua de dados, a análise de tendências, a identificação de anomalias e a classificação de alertas por criticidade.
 
-Fonte: [TRACTIAN — Monitoramento de Condição](https://tractian.com/solucoes/monitoramento-condicao).
-
 #### 2.5.2. IBM Maximo Application Suite — Asset Performance Management
 
 A IBM oferece o Maximo Application Suite, que possui recursos de Asset Performance Management (APM), voltados à gestão da condição, confiabilidade e desempenho de ativos.
@@ -376,8 +363,6 @@ A documentação pública consultada não comprova uma integração pronta e esp
 
 **Contribuição potencial para o CMA:** utilizar como referência a consolidação de informações de diferentes ativos, o cálculo de indicadores de saúde e a relação entre condição, risco e ações de manutenção.
 
-Fonte: [IBM — Maximo Asset Performance Management](https://www.ibm.com/products/maximo/asset-performance-management).
-
 #### 2.5.3. Bentley AssetWise Inspections — Gestão e Inspeção de Ativos
 
 A Bentley Systems oferece o AssetWise Inspections, uma solução voltada à gestão de inspeções e informações de ativos de infraestrutura de transporte.
@@ -417,8 +402,6 @@ A Bentley Systems oferece o AssetWise Inspections, uma solução voltada à gest
 Seu foco está na inspeção e gestão de ativos de infraestrutura, incluindo pontes e outros elementos de transporte. Não é, por si só, uma solução equivalente a um sistema de telemetria contínua para sensores eletrônicos de CFTV, PMV, SAT, SCA e Callbox.
 
 **Contribuição potencial para o CMA:** utilizar como referência para estruturar inspeções, históricos, evidências, relatórios e registros de manutenção dos ativos rodoviários.
-
-Fonte: [Bentley Systems — AssetWise Inspections](https://www.bentley.com/products/assetwise-inspections/).
 
 #### 2.5.4. Comparação das Soluções
 
@@ -610,17 +593,9 @@ As lacunas identificadas não impedem o desenvolvimento da proposta. O próprio 
 
 Para avançar no desenvolvimento do CMA, seria importante obter, quando disponíveis, o inventário de ativos, os históricos de alarmes e manutenção, os parâmetros técnicos dos equipamentos e os critérios de criticidade utilizados pelas equipes operacionais.
 
-**Soluções de monitoramento e gestão de ativos**
-
-- **TRACTIAN.** *Monitoramento de Condição para Confiabilidade Industrial.* Disponível em: https://tractian.com/solucoes/monitoramento-condicao
-- **TRACTIAN.** *Detecção de Falhas com IA para Manutenção Preditiva.* Disponível em: https://tractian.com/solucoes/deteccao-de-falhas
-- **IBM.** *Maximo Application Suite — Asset Performance Management.* Disponível em: https://www.ibm.com/products/maximo/asset-performance-management
-- **IBM.** *Analyzing Predictive Maintenance Data.* Disponível em: https://www.ibm.com/docs/en/ma-pmis?topic=analyzing-predictive-maintenance-data
-- **BENTLEY SYSTEMS.** *AssetWise Inspections.* Disponível em: https://www.bentley.com/products/assetwise-inspections/
-
 ---
 
-## 3. Frente 02 — Base Técnica e Organização dos Dados (Opção A)
+## 3. Frente 02: Base Técnica e Organização dos Dados
 
 ### 3.1. O Problema Atual e a Proposta do CMA
 Atualmente, as informações dos equipamentos instalados nas rodovias da **Motiva** (câmeras CFTV, painéis PMV, sensores SAT, estações SCA e telefones Callbox) ficam dispersas em planilhas e sistemas isolados. Quando ocorre uma falha, a equipe operacional precisa cruzar dados manualmente para descobrir onde o ativo está instalado, qual é o seu histórico de falhas e qual o impacto na segurança viária.
@@ -733,10 +708,6 @@ Para demonstrar na prática como o cadastro único orienta a equipe da Motiva, a
 ```
 * **Interpretação para a Motiva:** Estação meteorológica em ponto crítico de neblina com queda grave de bateria (`10,9 V`) e perda de dados. O ativo sobe automaticamente para o **topo da fila de emergência** para atendimento imediato.
 * 
-<img width="1979" height="2380" alt="fluxograma_frente2_cma" src="https://github.com/user-attachments/assets/02194826-38ea-4fbb-a5b8-c54edb3100d4" />
-
-
-[REFERENCIAS.md](https://github.com/user-attachments/files/35548577/REFERENCIAS.md)
 
 ---
 
@@ -768,101 +739,86 @@ O painel gerencial consolida as saídas do sistema em três visões principais p
 * Comparação dos índices de saúde: Apresenta rankings e gráficos de barras agrupados por setor, linha ou tipo de equipamento, destacando rapidamente os ativos mais degradados e a distribuição da fila de prioridades.
 * Visualização da localização dos ativos: Utiliza mapas de regiões ou plantas baixas georreferenciadas com marcadores, segundo a criticidade atual, facilitando o deslocamento das equipes de campo.
 
-### 4.4.
+### 4.4. Fluxograma da Arquitetura da Solução
+
 O diagrama a seguir apresenta a ingestão de dados até a fila de prioridade.
 
----
-
-## 5. Dados e Indicadores
-
-*Seção em desenvolvimento.*
+![Fluxograma de Arquitetura da Solução — Frente 3](docs/fluxograma_frente3.png)
 
 ---
 
-## 6. Arquitetura da Solução
+## 5. Uso de Computação e IA
 
-*Seção em desenvolvimento.*
+O CMA se apoia em duas bases complementares: os **fundamentos da Ciência da Computação**, responsáveis por organizar, consultar e priorizar os dados dos ativos de forma eficiente, e a **Inteligência Artificial**, que amplia a capacidade de antecipar falhas a partir do comportamento histórico dos equipamentos. A combinação dessas duas frentes permite que dados operacionais dispersos se convertam em recomendações de manutenção objetivas e justificáveis.
 
----
+### 5.1. Fundamentos Computacionais Aplicados ao CMA
 
-## 7. Regras de Negócio
+A primeira etapa da solução não depende de IA, mas de uma boa organização da informação. Sem dados padronizados e acessíveis, nenhuma análise posterior seria confiável. Nesse sentido, o CMA aplica:
 
-*Seção em desenvolvimento.*
+* **Estruturas de dados indexadas:** cada equipamento é identificado por um código único (`id_ativo`), utilizado como chave em dicionários/JSON e tabelas relacionais. Isso possibilita recuperar o cadastro e o histórico de um ativo em tempo constante (`O(1)`), mesmo com milhares de registros.
+* **Busca, filtragem e ordenação:** os ativos podem ser filtrados por rodovia, quilômetro, tipo de equipamento ou estado de criticidade, e ordenados automaticamente (`Timsort — O(n log n)`) para que os casos de maior risco apareçam primeiro na fila de atendimento.
+* **Regras de decisão explícitas:** o **Índice de Saúde (0 a 100)** é calculado por regras condicionais e pesos definidos pela equipe, e depois cruzado com a criticidade operacional do trecho. Como cada etapa é rastreável, o gestor consegue compreender por que determinado alerta foi gerado.
 
----
+### 5.2. Inteligência Artificial e Análise Preditiva
 
-## 8. Painel Operacional
+Sobre essa base estruturada, a IA tem como papel apoiar a transição da manutenção **reativa** — em que a equipe atua somente após a falha — para a manutenção **preditiva**, em que a intervenção ocorre antes da interrupção do serviço. As principais aplicações previstas são:
 
-*Seção em desenvolvimento.*
+* **Identificação de anomalias:** reconhecimento de padrões que dificilmente seriam percebidos em análises manuais, como a elevação gradual da temperatura interna de um equipamento associada a perdas intermitentes de comunicação, sinais que costumam anteceder a falha de uma fonte de alimentação.
+* **Análise de tendência:** uso de técnicas como regressão linear para estimar a velocidade de degradação dos indicadores e projetar o tempo provável até que um limite crítico seja atingido.
+* **Evolução nas próximas sprints:** preparação da base de dados para receber modelos de classificação de risco mais sofisticados e, futuramente, assistentes de apoio à decisão voltados aos operadores do Centro de Controle Operacional (CCO).
 
----
+> [!NOTE]
+> A IA atua como **apoio** à decisão, e não como substituta do julgamento técnico. As recomendações geradas pelo sistema devem sempre ser validadas pela equipe de manutenção.
 
-## 9. Uso de Computação e IA
+### 5.3. Uso Responsável de IA na Elaboração do Projeto
 
-A solução do **Centro Inteligente de Monitoramento de Ativos (CMA)** combina fundamentos clássicos da Ciência da Computação com técnicas de Inteligência Artificial para transformar dados brutos da rodovia em decisões de manutenção rápidas e seguras.
+Seguindo as orientações do **Challenge 2026 (Motiva + FIAP)**, o Grupo 18 utilizou ferramentas de IA Generativa (como ChatGPT e Gemini) de forma pontual e transparente durante a Sprint 01, com as seguintes finalidades:
 
-### 9.1. O Papel da Computação na Estruturação e Agilidade do CMA
-Antes de aplicar qualquer inteligência avançada, o sistema precisa organizar grandes volumes de dados com eficiência e baixo custo computacional:
-* **Padronização e Estruturas de Dados:** Uso de registros estruturados (dicionários/JSON e tabelas relacionais) indexados pelo código único do equipamento (`id_ativo`), permitindo localizar o histórico completo de qualquer ativo em frações de segundo (`complexidade O(1)`).
-* **Algoritmos de Busca e Ordenação:** Aplicação de filtros por rodovia, quilômetro ou tipo de equipamento e ordenação automática (`Timsort — complexidade O(n log n)`) para colocar no topo da tela os ativos com maior risco operacional.
-* **Lógica de Decisão Rastreável:** Uso de regras condicionais claras para calcular o **Índice de Saúde (0 a 100)** e cruzar esse resultado com a criticidade do trecho, garantindo que o gestor entenda exatamente o motivo de cada alerta.
+* Apoiar a organização da estrutura da documentação e a revisão da clareza dos textos.
+* Auxiliar na busca de referências bibliográficas, normas de Sistemas Inteligentes de Transportes (ITS) e soluções de mercado para comparação.
+* Conferir a consistência das fórmulas propostas para o Índice de Saúde e para a análise de tendências.
 
-### 9.2. O Papel da Inteligência Artificial e Análise Preditiva no CMA
-A Inteligência Artificial atua no CMA para tirar a equipe de manutenção do modo "reativo" (consertar depois que quebra) e levá-la ao modo "preditivo" (agir antes da falha):
-
-* **Detecção de Anomalias Comportamentais:** Identificação de padrões anormais que passariam despercebidos em planilhas comuns — por exemplo, um aumento gradual de temperatura interna combinado com pequenas quedas de comunicação que antecedem a queima de uma fonte.
-* **Evolução Futura (Sprints Seguintes):** Preparação da base de dados para incorporar modelos mais avançados de classificação de risco e assistentes de apoio à decisão para os operadores do Centro de Controle Operacional (CCO).
-
-### 9.3. Uso Ético e Transparente de IA no Desenvolvimento do Projeto
-Em alinhamento com as diretrizes do **Challenge 2026 (Motiva + FIAP)**, o Grupo 18 utilizou ferramentas de Inteligência Artificial Generativa (como ChatGPT e Gemini) exclusivamente como apoio metodológico durante a Sprint 01 para:
-* Estruturar a organização inicial da documentação técnica e revisar a clareza da escrita.
-* Explorar referências bibliográficas, padrões normativos de Sistemas Inteligentes de Transportes (ITS) e comparações de ferramentas de mercado.
-* Validar a coerência matemática das fórmulas propostas para o Índice de Saúde e para a análise de tendências.
-
-> **Nota de Autoria:** Todas as regras de negócio, critérios de criticidade, pesos dos indicadores, cenários simulados e decisões de arquitetura foram definidos, analisados e validados criticamente pelos integrantes do **Grupo 18**, garantindo total domínio técnico sobre a solução apresentada.
-
+> **Nota de Autoria:** as regras de negócio, os critérios de criticidade, os pesos dos indicadores, os cenários simulados e as decisões de arquitetura foram elaborados, discutidos e validados pelos integrantes do **Grupo 18**. As ferramentas de IA foram utilizadas apenas como suporte, cabendo à equipe a análise crítica e a responsabilidade técnica sobre todo o conteúdo apresentado.
 
 ---
 
-## 10. Planos para a Sprint 2
+## 6. Planos para a Sprint 2
 
-Plano de Trabalho para a Sprint 02
-Etapa	Funcionalidade a Desenvolver	Tecnologias Previstas	Entregável
-1. Base de Dados	Gerador de dataset simulado realista (30+ ativos com histórico de 30 dias).	Python, Pandas, JSON/CSV	Base de dados estruturada.
-2. Motor Analítico	Implementação das funções de Índice de Saúde, Matriz de Risco e Regressão Linear.	Python, NumPy / Scikit-learn	Módulo de diagnóstico.
-3. Estrutura e Busca	Algoritmos de busca por ID/trecho e ordenação por prioridade de atendimento.	Python (Estruturas de Dados)	API / CLI de consulta.
-4. Dashboard Visual	Painel web interativo com gráficos de tendência, ranking e status dos ativos.	Streamlit ou Flask + Plotly	Protótipo funcional v1.
+Na Sprint 02, o objetivo é transformar a modelagem conceitual construída na Sprint 01 em um **protótipo funcional** do CMA, capaz de gerar dados simulados, calcular indicadores de saúde, priorizar ativos e exibir os resultados em um painel visual. Para isso, o trabalho será dividido em duas partes: uma **pré-pesquisa de tecnologias** e o **desenvolvimento incremental** das funcionalidades.
+
+### 6.1. Pré-pesquisa de Tecnologias
+
+Antes de iniciar a implementação, a equipe fará um estudo comparativo das tecnologias candidatas, avaliando curva de aprendizado, aderência ao problema, bibliotecas disponíveis e viabilidade dentro do prazo da sprint.
+
+| Tecnologia | Possível aplicação no CMA | Pontos fortes | Pontos de atenção |
+| :--- | :--- | :--- | :--- |
+| **Python** | Geração de dados simulados, motor analítico (Índice de Saúde, risco, tendência), API e dashboard. | Linguagem já utilizada no curso; ecossistema maduro para dados e IA (Pandas, NumPy, Scikit-learn, Plotly, Streamlit, Flask/FastAPI). | Menor desempenho em aplicações de tempo real com alto volume; interfaces gráficas mais simples. |
+| **Unity (C#)** | Simulação visual e interativa dos equipamentos rodoviários (CFTV, PMV, SAT, SCA, Callbox) em um trecho de rodovia, permitindo acionar falhas e acompanhar o comportamento dos ativos e o controle dos equipamentos. | Representação visual imersiva (2D/3D); facilita demonstrações e o entendimento dos cenários operacionais. | Curva de aprendizado maior; exige integração com o motor analítico (por exemplo, via API REST com o back-end em Python). |
+| **Java** | Back-end corporativo para cadastro de ativos, regras de negócio e integração com bancos de dados (por exemplo, com Spring Boot). | Linguagem robusta e amplamente usada em sistemas corporativos; forte tipagem e boa escalabilidade. | Maior verbosidade e tempo de desenvolvimento; ecossistema de análise de dados menos prático que o do Python. |
+
+**Critérios de escolha:** ao final da pré-pesquisa, a equipe definirá a combinação de tecnologias considerando (1) o domínio atual dos integrantes, (2) o tempo disponível na sprint, (3) a facilidade de integração entre os módulos e (4) o potencial de evolução da solução nas sprints seguintes.
+
+> [!TIP]
+> Uma alternativa em estudo é adotar **Python** como núcleo de dados e análise, expondo os resultados por meio de uma API, e utilizar **Unity** como camada de simulação e controle visual dos equipamentos. O **Java** permanece como opção para um back-end mais estruturado, caso o projeto evolua para uma arquitetura corporativa.
+
+**Entregável da pré-pesquisa:** documento comparativo com a justificativa das tecnologias escolhidas e uma prova de conceito simples (por exemplo, leitura dos dados simulados e cálculo do Índice de Saúde de um ativo).
+
+### 6.2. Plano de Desenvolvimento
+
+| Etapa | Funcionalidade a desenvolver | Tecnologias previstas | Entregável |
+| :--- | :--- | :--- | :--- |
+| **1. Pré-pesquisa** | Estudo comparativo de Python, Unity e Java e definição da stack do protótipo. | Python, Unity (C#), Java | Documento de decisão tecnológica e prova de conceito. |
+| **2. Base de dados** | Gerador de dataset simulado realista (30+ ativos com histórico de 30 dias). | Python, Pandas, JSON/CSV | Base de dados estruturada. |
+| **3. Motor analítico** | Cálculo do Índice de Saúde, Matriz de Risco e análise de tendência por regressão linear. | Python, NumPy, Scikit-learn | Módulo de diagnóstico. |
+| **4. Estrutura e busca** | Busca por ID/trecho e ordenação por prioridade de atendimento. | Python (estruturas de dados) ou Java | API / CLI de consulta. |
+| **5. Simulação dos equipamentos** | Ambiente visual para representar os equipamentos e simular cenários normal, de atenção e crítico. | Unity (C#) integrado via API | Protótipo de simulação (opcional, conforme resultado da pré-pesquisa). |
+| **6. Dashboard visual** | Painel interativo com gráficos de tendência, ranking de criticidade e status dos ativos. | Streamlit ou Flask + Plotly | Protótipo funcional v1. |
 
 ---
 
-## 11. Referências
+## 7. Referências
 
-
-- `[3]` *Inserir referência correspondente.*
-- `[9]# Referências Bibliográficas — Challenge 2026 (Motiva + FIAP)
-
-Este arquivo reúne as fontes técnicas, normativas e acadêmicas utilizadas na pesquisa e especificação do **Centro Inteligente de Monitoramento de Ativos Rodoviários (CMA)**.
-
----
-
-## Frente 1 — Base Técnica
-
-**Documentação institucional e materiais da Motiva**
-
-- **MOTIVA; FIAP.** *Documento Oficial Challenge 2026 — Centro Inteligente de Monitoramento de Ativos Rodoviários (CMA).* Material disponibilizado para o desenvolvimento do desafio.
-- **MOTIVA — CCR SPVIAS.** *Serviços — Callbox e Centro de Controle Operacional.* Disponível em: https://rodovias.motiva.com.br/spvias/servicos/servicos-ccr/
-- **MOTIVA — CCR SPVIAS.** *SPVias prevê circulação de mais de 550 mil veículos pelas rodovias do interior sudoeste paulista no feriado da Independência.* Disponível em: https://rodovias.motiva.com.br/spvias/noticias/2026/agosto/spvias-preve-circulacao-de-mais-de-550-mil-veiculos-pelas-rodovi/
-- **MOTIVA AUTOBAN.** *Carta de Serviços ao Usuário.* Disponível em: https://rodovias.motiva.com.br/content/dam/conteudo-multicanal/rodovias/conteudo/pt/midia/autoban/carta-aos-usuarios/CARTA%20DE%20SERVI%C3%87OS%20AO%20USU%C3%81RIO%20-%20Atualizada_jan_2026.pdf
-
-**Soluções de monitoramento e gestão de ativos**
-
-- **TRACTIAN.** *Monitoramento de Condição para Confiabilidade Industrial.* Disponível em: https://tractian.com/solucoes/monitoramento-condicao
-- **TRACTIAN.** *Detecção de Falhas com IA para Manutenção Preditiva.* Disponível em: https://tractian.com/solucoes/deteccao-de-falhas
-- **IBM.** *Maximo Application Suite — Asset Performance Management.* Disponível em: https://www.ibm.com/products/maximo/asset-performance-management
-- **IBM.** *Analyzing Predictive Maintenance Data.* Disponível em: https://www.ibm.com/docs/en/ma-pmis?topic=analyzing-predictive-maintenance-data
-- **BENTLEY SYSTEMS.** *AssetWise Inspections.* Disponível em: https://www.bentley.com/products/assetwise-inspections/
-
-## Frente 2 — Base Técnica, Estruturação de Dados e Algoritmos
+### 7.1. Frente 01
 
 * **CORMEN, Thomas H. et al.** *Algoritmos: Teoria e Prática*. 3. ed. Rio de Janeiro: Elsevier, 2012.  
   *Aplicação no projeto:* Fundamentação teórica sobre estruturas de dados, tabelas hash para busca em tempo constante $O(1)$ e análise de eficiência de algoritmos de ordenação $O(n \log n)$.
@@ -882,8 +838,31 @@ Este arquivo reúne as fontes técnicas, normativas e acadêmicas utilizadas na 
 * **PRESSMAN, Roger S.; MAXIM, Bruce R.** *Engenharia de Software: Uma Abordagem Profissional*. 8. ed. Porto Alegre: AMGH, 2016.  
   *Aplicação no projeto:* Boas práticas de documentação técnica, rastreabilidade de requisitos e modelagem de fluxos de dados para sistemas de apoio à decisão.
 
-## Documentação Institucional do Desafio
+### 7.2. Frente 02
+
+* **CORMEN, Thomas H. et al.** *Algoritmos: Teoria e Prática*. 3. ed. Rio de Janeiro: Elsevier, 2012.  
+  *Aplicação no projeto:* Fundamentação teórica sobre estruturas de dados, tabelas hash para busca em tempo constante $O(1)$ e análise de eficiência de algoritmos de ordenação $O(n \log n)$.
+
+* **DATE, C. J.** *Introdução a Sistemas de Bancos de Dados*. 8. ed. Rio de Janeiro: Elsevier, 2004.  
+  *Aplicação no projeto:* Conceitos de modelagem relacional, definição de chaves primárias (`id_ativo`), integridade referencial e normalização de registros históricos.
+
+* **DNIT — Departamento Nacional de Infraestrutura de Transportes.** *Manual de Sistemas Inteligentes de Transportes (ITS)*. Brasília: DNIT, 2021.  
+  *Aplicação no projeto:* Classificação oficial, requisitos operacionais e parâmetros técnicos de equipamentos de campo em rodovias (CFTV, PMV, SAT, SCA e Callbox).
+
+* **ELMASRI, Ramez; NAVATHE, Shamkant B.** *Sistemas de Banco de Dados*. 7. ed. São Paulo: Pearson, 2018.  
+  *Aplicação no projeto:* Estruturação de atributos de telemetria, indexação de dados e estratégias de consulta e atualização de registros operacionais.
+
+* **KARDEC, Alan; NASCIF, Júlio.** *Manutenção: Função Estratégica*. 4. ed. Rio de Janeiro: Qualitymark, 2013.  
+  *Aplicação no projeto:* Definição dos indicadores de condição de ativos, controle de histórico de intervenções e critérios técnicos para transição da manutenção corretiva para a preditiva.
+
+* **PRESSMAN, Roger S.; MAXIM, Bruce R.** *Engenharia de Software: Uma Abordagem Profissional*. 8. ed. Porto Alegre: AMGH, 2016.  
+  *Aplicação no projeto:* Boas práticas de documentação técnica, rastreabilidade de requisitos e modelagem de fluxos de dados para sistemas de apoio à decisão.
+
+### 7.3. Frente 03
+
+
+
+### 7.4. Documentação Institucional do Desafio
 
 * **MOTIVA; FIAP.** *Documento Oficial Challenge 2026 — Centro Inteligente de Monitoramento de Ativos Rodoviários (CMA)*. São Paulo: FIAP, 2026.  
   *Aplicação no projeto:* Escopo geral do desafio, descrição dos equipamentos rodoviários da Motiva e diretrizes das Frentes 1, 2 e 3 da Sprint 01.
-` *Inserir referência correspondente.*
