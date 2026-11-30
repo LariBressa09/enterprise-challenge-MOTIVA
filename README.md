@@ -858,11 +858,7 @@ Antes de iniciar a implementação, a equipe fará um estudo comparativo das tec
 * **PRESSMAN, Roger S.; MAXIM, Bruce R.** *Engenharia de Software: Uma Abordagem Profissional*. 8. ed. Porto Alegre: AMGH, 2016.  
   *Aplicação no projeto:* Boas práticas de documentação técnica, rastreabilidade de requisitos e modelagem de fluxos de dados para sistemas de apoio à decisão.
 
-### 7.3. Frente 03
-
-
-
-### 7.4. Documentação Institucional do Desafio
+### 7.3. Documentação Institucional do Desafio
 
 * **MOTIVA; FIAP.** *Documento Oficial Challenge 2026 — Centro Inteligente de Monitoramento de Ativos Rodoviários (CMA)*. São Paulo: FIAP, 2026.  
   *Aplicação no projeto:* Escopo geral do desafio, descrição dos equipamentos rodoviários da Motiva e diretrizes das Frentes 1, 2 e 3 da Sprint 01.
